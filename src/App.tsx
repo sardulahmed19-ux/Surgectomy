@@ -8,7 +8,6 @@ import {
   openTopic,
   completeTopic,
   saveAttempt,
-  completionRate
 } from "./domain/progress";
 import { can, canEnterEnvironment } from "./domain/permissions";
 
@@ -53,7 +52,7 @@ const questions = [
   }
 ];
 
-type Page = "overview" | "anatomy" | "assessment" | "departments" | "governance";
+type Page = "overview" | "clinicals" | "anatomy" | "assessment" | "departments" | "governance";
 
 export default function App() {
   const [page, setPage] = useState<Page>("overview");
@@ -69,7 +68,6 @@ export default function App() {
     [topicId]
   );
 
-  const rate = completionRate(progress.completedTopicIds, topics.length);
 
   function navigate(next: Page) {
     setPage(next);
@@ -118,7 +116,7 @@ export default function App() {
   ];
 
   return (
-    <div className="shell">
+    <div className={`shell ${page === "overview" ? "home-only" : ""}`}>
       <aside className={`sidebar ${menuOpen ? "open" : ""}`}>
         <div className="brand">
           <span className="brand-mark">S</span>
@@ -170,33 +168,68 @@ export default function App() {
 
           {notice && <div className="notice" role="status">{notice}</div>}
 
+
           {page === "overview" && (
-            <>
-              <section className="hero">
-                <div>
-                  <small>MEDICAL EDUCATION & SIMULATION</small>
-                  <h1>Understand the human body.<br /><em>Build clinical understanding.</em></h1>
-                  <p>A structured learning environment for anatomy, scientific foundations and clinical reasoning.</p>
-                  <button className="primary" onClick={() => navigate("anatomy")}>Continue learning →</button>
-                </div>
-                <div className="hero-symbol" aria-hidden="true">＋</div>
-              </section>
+            <main className="clinical-home" aria-label="Surgectomy home">
+              <button
+                className="clinical-hero-button"
+                onClick={() => navigate("clinicals")}
+                aria-label="Enter Clinicals"
+              >
+                <span className="clinical-hero-kicker">SURGECTOMY</span>
+                <span className="clinical-hero-title">Clinicals</span>
+                <span className="clinical-hero-enter">
+                  ENTER <span aria-hidden="true">↗</span>
+                </span>
 
-              <div className="stats">
-                <Stat label="Anatomy topics" value={String(topics.length)} detail="Available in prototype" />
-                <Stat label="Topics completed" value={String(progress.completedTopicIds.length)} detail="Saved on this device" />
-                <Stat label="Learning progress" value={`${rate}%`} detail="Available topics" />
-                <Stat label="Assessment attempts" value={String(progress.assessmentAttempts.length)} detail="Recorded locally" />
-              </div>
+                <svg
+                  className="clinical-stethoscope"
+                  viewBox="0 0 320 320"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M82 42v70c0 51 31 82 78 82s78-31 78-82V42"
+                    stroke="currentColor"
+                    strokeWidth="13"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M55 42h54M211 42h54"
+                    stroke="currentColor"
+                    strokeWidth="13"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M160 194v25c0 35 25 61 59 61h13"
+                    stroke="currentColor"
+                    strokeWidth="13"
+                    strokeLinecap="round"
+                  />
+                  <circle
+                    cx="252" cy="280" r="25"
+                    stroke="currentColor" strokeWidth="13"
+                  />
+                  <circle cx="82" cy="35" r="17" fill="currentColor" />
+                  <circle cx="238" cy="35" r="17" fill="currentColor" />
+                </svg>
+              </button>
+            </main>
+          )}
 
-              <SectionTitle title="Your learning workspace" eyebrow="CONTINUE YOUR STUDIES" />
-              <div className="cards">
-                <Feature title="Anatomy lab" text="Regional anatomy, structures, vessels, nerves and clinical relevance." onClick={() => navigate("anatomy")} />
-                <Feature title="Assessments" text="Test anatomical knowledge with explanations and recorded results." onClick={() => navigate("assessment")} />
-                <Feature title="Department registry" text="Explore the speciality catalogue and its implementation status." onClick={() => navigate("departments")} />
-              </div>
-              <div className="notice">Educational prototype using synthetic demonstration data. Content has not yet undergone formal clinical review.</div>
-            </>
+          {page === "clinicals" && (
+            <section className="clinical-entry">
+              <div className="clinical-entry-mark" aria-hidden="true">＋</div>
+              <small>SURGECTOMY</small>
+              <h1>Clinicals</h1>
+              <p>The clinical learning space is ready for its first module.</p>
+              <button
+                className="clinical-back-button"
+                onClick={() => navigate("overview")}
+              >
+                ← Home
+              </button>
+            </section>
           )}
 
           {page === "anatomy" && (
@@ -356,10 +389,6 @@ function SectionTitle({ title, eyebrow, text }: { title: string; eyebrow: string
   return <div className="section-title"><small>{eyebrow}</small><h1>{title}</h1>{text && <p>{text}</p>}</div>;
 }
 
-function Feature({ title, text, onClick }: { title: string; text: string; onClick: () => void }) {
-  return <article className="feature"><small>SURGECTOMY LEARNING</small><h3>{title}</h3><p>{text}</p><button onClick={onClick}>Open module →</button></article>;
-}
-
 function ContentBlock({ title, items }: { title: string; items: string[] }) {
   return <section className="content-block"><h3>{title}</h3><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></section>;
 }
@@ -370,6 +399,12 @@ function StudyBuddy({ page, onNavigate }: { page: Page; onNavigate: (page: Page)
   const [open, setOpen] = useState(false);
 
   const messages: Record<Page, { title: string; text: string; action: string; target: Page }> = {
+    clinicals: {
+      title: "Clinical learning",
+      text: "Your clinical learning space is ready for new modules.",
+      action: "Return home",
+      target: "overview"
+    },
     overview: { title: "Ready for an adventure?", text: "Let's explore the human body! Pick an anatomical region and discover something new.", action: "Explore anatomy", target: "anatomy" },
     anatomy: { title: "Anatomy explorer!", text: "Study the structures, relations, blood supply and nerves. Then test your memory.", action: "Take a quiz", target: "assessment" },
     assessment: { title: "Quiz time!", text: "Take your time, review the explanations and learn from every question.", action: "Back to anatomy", target: "anatomy" },

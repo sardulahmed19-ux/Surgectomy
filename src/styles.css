@@ -1082,3 +1082,234 @@ footer {
 @keyframes redpanda-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.redpanda-art svg,.redpanda-panel{animation:none}.redpanda-launcher{transition:none}}
 @media(max-width:600px){.redpanda-widget{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}.redpanda-panel{width:min(320px,calc(100vw - 24px))}.redpanda-launcher{min-height:58px}.redpanda-art{width:44px;height:44px}}
+
+
+/* SURGECTOMY_CLINICALS_HOME_ONLY */
+
+.shell.home-only .sidebar,
+.shell.home-only .topbar,
+.shell.home-only .environment-switcher,
+.shell.home-only .notice,
+.shell.home-only footer,
+.shell.home-only .redpanda-widget {
+  display: none !important;
+}
+
+.shell.home-only .main {
+  margin-left: 0;
+  min-height: 100svh;
+}
+
+.shell.home-only .content {
+  min-height: 100svh;
+  max-width: none;
+  padding: clamp(24px, 6vw, 76px);
+  display: grid;
+  place-items: center;
+}
+
+.clinical-home {
+  width: min(100%, 1080px);
+  margin: auto;
+}
+
+.clinical-hero-button {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  min-height: clamp(300px, 48vw, 510px);
+  overflow: hidden;
+  padding: clamp(30px, 6vw, 76px);
+  border: 1px solid rgba(255, 221, 181, .25);
+  border-radius: clamp(22px, 3vw, 36px);
+  background: linear-gradient(
+    118deg,
+    #a83e17 0%,
+    #c4511c 34%,
+    #e16a22 68%,
+    #a83b17 100%
+  );
+  color: #fff3e7;
+  text-align: left;
+  cursor: pointer;
+  box-shadow:
+    0 28px 70px rgba(126, 48, 19, .24),
+    inset 0 1px 0 rgba(255, 255, 255, .18);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.clinical-hero-button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at 76% 42%,
+      rgba(255, 180, 105, .30),
+      transparent 42%
+    ),
+    linear-gradient(
+      145deg,
+      transparent 35%,
+      rgba(70, 20, 9, .22)
+    );
+}
+
+.clinical-hero-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 35px 85px rgba(126, 48, 19, .3);
+}
+
+.clinical-hero-button:active {
+  transform: translateY(-1px) scale(.995);
+}
+
+.clinical-hero-button:focus-visible {
+  outline: 4px solid #e7a16f;
+  outline-offset: 5px;
+}
+
+.clinical-hero-kicker {
+  position: relative;
+  z-index: 2;
+  color: rgba(255, 239, 222, .76);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.clinical-hero-title {
+  position: relative;
+  z-index: 2;
+  margin-top: 18px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(64px, 11vw, 118px);
+  font-weight: 600;
+  line-height: .95;
+  letter-spacing: -3px;
+}
+
+.clinical-hero-enter {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: min(100%, 230px);
+  margin-top: 38px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 239, 222, .42);
+  color: #ffead8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.clinical-hero-enter span {
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.clinical-stethoscope {
+  position: absolute;
+  z-index: 1;
+  right: clamp(-28px, 4vw, 55px);
+  top: 50%;
+  width: clamp(190px, 38vw, 420px);
+  height: auto;
+  transform: translateY(-50%) rotate(-7deg);
+  color: #ffe7d2;
+  opacity: .17;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 24px rgba(69, 20, 5, .16));
+}
+
+.clinical-entry {
+  position: relative;
+  width: min(100%, 850px);
+  margin: auto;
+  padding: clamp(30px, 7vw, 76px);
+  overflow: hidden;
+  border: 1px solid #e8dfd3;
+  border-radius: 24px;
+  background: #fbf8f1;
+  box-shadow: 0 20px 60px rgba(42, 57, 51, .06);
+}
+
+.clinical-entry-mark {
+  position: absolute;
+  right: 20px;
+  top: -55px;
+  color: rgba(190, 83, 34, .08);
+  font-size: 280px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.clinical-entry > small {
+  color: #a85a35;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.clinical-entry h1 {
+  margin: 12px 0;
+  color: #34494a;
+  font: 600 clamp(42px, 7vw, 72px)/1
+    "Cormorant Garamond", Georgia, serif;
+}
+
+.clinical-entry p {
+  color: #748078;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.clinical-back-button {
+  margin-top: 22px;
+  border: 1px solid #dfd3c3;
+  border-radius: 30px;
+  padding: 12px 19px;
+  background: #f6f0e7;
+  color: #74513c;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .shell.home-only .content {
+    padding: 18px;
+  }
+
+  .clinical-hero-button {
+    min-height: clamp(300px, 72svh, 470px);
+    padding: 28px;
+    border-radius: 24px;
+  }
+
+  .clinical-hero-title {
+    font-size: clamp(58px, 15vw, 86px);
+    letter-spacing: -2px;
+  }
+
+  .clinical-stethoscope {
+    right: -45px;
+    width: 245px;
+    opacity: .15;
+  }
+
+  .clinical-hero-enter {
+    margin-top: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clinical-hero-button {
+    transition: none;
+  }
+}
