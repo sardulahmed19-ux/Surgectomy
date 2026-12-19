@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 540" fill="none">
+  <g stroke="#e8dfc6" stroke-width="1.25" opacity=".72">
+    <circle cx="320" cy="270" r="205"/>
+    <circle cx="320" cy="270" r="185" stroke-dasharray="3 7"/>
+    <circle cx="320" cy="270" r="145"/>
+    <path d="M320 24V516M74 270H566"/>
+    <path d="M320 45L328 62L320 79L312 62Z"/>
+    <path d="M320 461L328 478L320 495L312 478Z"/>
+    <path d="M95 270L112 262L129 270L112 278Z"/>
+    <path d="M511 270L528 262L545 270L528 278Z"/>
+    <path d="M160 110L480 430M480 110L160 430" opacity=".25"/>
+    <path d="M145 270A175 175 0 0 1 320 95" stroke-dasharray="2 6"/>
+    <path d="M320 445A175 175 0 0 1 145 270" stroke-dasharray="2 6"/>
+  </g>
+  <g stroke="#e9dfc6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M320 170C302 145 273 150 260 173C247 197 258 222 277 239C295 257 307 274 320 301C334 271 347 252 365 234C385 213 392 190 379 171C364 149 338 150 320 170Z"/>
+    <path d="M320 170C316 147 319 125 330 105C337 92 338 78 331 64"/>
+    <path d="M320 171C306 145 292 125 284 103C279 89 282 77 293 68"/>
+    <path d="M350 185C355 163 371 147 391 140"/>
+    <path d="M291 188C277 173 261 165 243 163"/>
+    <path d="M320 301C313 322 306 344 308 367"/>
+    <path d="M320 301C333 321 341 340 341 363"/>
+    <path d="M277 239C263 253 250 272 248 293"/>
+    <path d="M365 234C380 248 389 265 392 284"/>
+    <path d="M320 199C309 211 305 227 311 241C316 254 329 260 340 252"/>
+    <path d="M320 199C331 211 338 222 334 235"/>
+    <path d="M263 202C278 211 288 222 291 238"/>
+    <path d="M377 201C363 212 353 223 349 238"/>
+  </g>
+  <g stroke="#c5ae79" stroke-width="1" opacity=".9">
+    <path d="M245 155L178 119H125"/>
+    <path d="M389 141L455 103H505"/>
+    <path d="M248 292L177 329H111"/>
+    <path d="M392 284L461 325H514"/>
+    <circle cx="245" cy="155" r="3" fill="#c5ae79"/>
+    <circle cx="389" cy="141" r="3" fill="#c5ae79"/>
+    <circle cx="248" cy="292" r="3" fill="#c5ae79"/>
+    <circle cx="392" cy="284" r="3" fill="#c5ae79"/>
+  </g>
+  <g fill="#e9dfc6" font-family="Georgia,serif" font-size="10" letter-spacing="2" opacity=".8">
+    <text x="54" y="109">ANATOMICAL STUDY</text>
+    <text x="464" y="92">PLATE I</text>
+    <text x="52" y="347">ANTERIOR VIEW</text>
+    <text x="461" y="345">SCHEMATIC</text>
+    <text x="320" y="32" text-anchor="middle">SURGECTOMY · SCIENTIFIC ATLAS</text>
+    <text x="320" y="530" text-anchor="middle">EDUCATION · ANATOMY · DISCOVERY</text>
+  </g>
+  <g stroke="#e8dfc6" stroke-width=".8" opacity=".55">
+    <path d="M42 42H90M42 42V90M578 42H530M578 42V90"/>
+    <path d="M42 498H90M42 498V450M578 498H530M578 498V450"/>
+    <path d="M40 270H54M586 270H600M320 10V24M320 516V530"/>
+  </g>
+</svg>
