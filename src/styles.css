@@ -1313,3 +1313,127 @@ footer {
     transition: none;
   }
 }
+
+/* SURGECTOMY — ATRIUM BURNT ORANGE CLINICALS */
+
+.clinical-hero-button {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(330px, 52vw, 530px);
+  padding: clamp(32px, 6vw, 78px);
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 220, 188, 0.18);
+  border-radius: 30px;
+
+  background:
+    radial-gradient(
+      ellipse at 78% 22%,
+      rgba(255, 174, 105, 0.24),
+      transparent 36%
+    ),
+    radial-gradient(
+      ellipse at 15% 100%,
+      rgba(75, 20, 10, 0.38),
+      transparent 48%
+    ),
+    linear-gradient(
+      132deg,
+      #762b17 0%,
+      #96391b 28%,
+      #b84920 58%,
+      #963719 82%,
+      #702716 100%
+    );
+
+  color: #fff0e3;
+
+  box-shadow:
+    0 28px 65px rgba(91, 37, 19, 0.23),
+    inset 0 1px 0 rgba(255, 235, 214, 0.17),
+    inset 0 -25px 50px rgba(55, 17, 8, 0.12);
+
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease,
+    filter 250ms ease;
+}
+
+.clinical-hero-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      110deg,
+      rgba(255,255,255,0.055),
+      transparent 35%,
+      rgba(40,10,5,0.12)
+    );
+}
+
+.clinical-hero-button:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 35px 75px rgba(91, 37, 19, 0.29),
+    inset 0 1px 0 rgba(255, 235, 214, 0.2);
+}
+
+.clinical-hero-kicker {
+  color: rgba(255, 231, 210, 0.68);
+  font-size: 10px;
+  letter-spacing: 3.5px;
+  font-weight: 600;
+}
+
+.clinical-hero-title {
+  color: #fff1e5;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(68px, 11vw, 120px);
+  font-weight: 600;
+  letter-spacing: -3px;
+  text-shadow: 0 5px 25px rgba(55, 17, 8, 0.13);
+}
+
+.clinical-hero-enter {
+  color: rgba(255, 237, 220, 0.9);
+  border-top-color: rgba(255, 226, 201, 0.3);
+  letter-spacing: 2.5px;
+}
+
+.clinical-stethoscope {
+  width: clamp(210px, 39vw, 440px);
+  color: #ffe3cc;
+  opacity: 0.14;
+  stroke-width: 1;
+  transform: translateY(-50%) rotate(-9deg);
+  filter: drop-shadow(0 12px 25px rgba(50, 15, 5, 0.18));
+}
+
+@media (max-width: 600px) {
+  .clinical-hero-button {
+    min-height: 430px;
+    padding: 30px 25px;
+    border-radius: 25px;
+  }
+
+  .clinical-hero-title {
+    font-size: clamp(64px, 15vw, 88px);
+  }
+
+  .clinical-stethoscope {
+    width: 245px;
+    right: -35px;
+    opacity: 0.13;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clinical-hero-button {
+    transition: none;
+  }
+}
+
