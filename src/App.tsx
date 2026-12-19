@@ -341,6 +341,7 @@ export default function App() {
           )}
 
           <footer>SURGECTOMY · MEDICAL EDUCATION <span>Educational use only · Not for clinical decision-making</span></footer>
+          <StudyBuddy page={page} onNavigate={navigate} />
         </div>
       </main>
     </div>
@@ -361,4 +362,70 @@ function Feature({ title, text, onClick }: { title: string; text: string; onClic
 
 function ContentBlock({ title, items }: { title: string; items: string[] }) {
   return <section className="content-block"><h3>{title}</h3><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></section>;
+}
+
+
+// SURGECTOMY_ATLAS_REDPANDA
+function StudyBuddy({ page, onNavigate }: { page: Page; onNavigate: (page: Page) => void }) {
+  const [open, setOpen] = useState(false);
+
+  const messages: Record<Page, { title: string; text: string; action: string; target: Page }> = {
+    overview: { title: "Ready for an adventure?", text: "Let's explore the human body! Pick an anatomical region and discover something new.", action: "Explore anatomy", target: "anatomy" },
+    anatomy: { title: "Anatomy explorer!", text: "Study the structures, relations, blood supply and nerves. Then test your memory.", action: "Take a quiz", target: "assessment" },
+    assessment: { title: "Quiz time!", text: "Take your time, review the explanations and learn from every question.", action: "Back to anatomy", target: "anatomy" },
+    departments: { title: "Explore specialities", text: "Discover the different medical specialities in the department registry.", action: "Visit anatomy lab", target: "anatomy" },
+    governance: { title: "Learn responsibly", text: "Always check content sources and review status. This is an educational tool, not a clinical decision system.", action: "Back to overview", target: "overview" }
+  };
+
+  const current = messages[page];
+
+  return (
+    <div className="redpanda-widget">
+      {open && (
+        <section className="redpanda-panel" role="dialog" aria-label="Atlas study companion">
+          <header className="redpanda-panel-header">
+            <div><span>YOUR STUDY COMPANION</span><strong>Atlas the Red Panda</strong></div>
+            <button onClick={() => setOpen(false)} aria-label="Close Atlas">×</button>
+          </header>
+          <div className="redpanda-panel-body">
+            <span className="redpanda-mini">🐾 A LITTLE BOOST FROM ATLAS</span>
+            <h3>{current.title}</h3>
+            <p>{current.text}</p>
+          </div>
+          <button className="redpanda-action" onClick={() => { setOpen(false); onNavigate(current.target); }}>
+            {current.action} <span>→</span>
+          </button>
+          <small className="redpanda-footnote">For learning and revision. Verify facts using trusted medical references.</small>
+        </section>
+      )}
+
+      <button className="redpanda-launcher" onClick={() => setOpen(value => !value)}
+        aria-expanded={open} aria-label={open ? "Close Atlas" : "Meet Atlas"}>
+        <span className="redpanda-art" aria-hidden="true">
+          <svg viewBox="0 0 120 112">
+            <ellipse cx="60" cy="105" rx="36" ry="5" fill="#263e43" opacity=".12"/>
+            <path d="M28 39 Q5 1 35 15 L49 31 M92 39 Q115 1 85 15 L71 31" fill="#b9653f" stroke="#563c34" strokeWidth="3" strokeLinecap="round"/>
+            <path d="M25 47 Q24 20 60 18 Q96 20 95 47 L88 79 Q82 98 60 99 Q38 98 32 79Z" fill="#bd7048" stroke="#563c34" strokeWidth="3"/>
+            <path d="M35 51 Q34 31 60 31 Q86 31 85 51 Q83 76 60 83 Q37 76 35 51Z" fill="#f5e8d4"/>
+            <path d="M36 47 Q44 37 53 46 Q49 57 39 58Z M84 47 Q76 37 67 46 Q71 57 81 58Z" fill="#fffaf1"/>
+            <ellipse cx="47" cy="51" rx="5" ry="7" fill="#263e43"/><ellipse cx="73" cy="51" rx="5" ry="7" fill="#263e43"/>
+            <circle cx="48.5" cy="49" r="2" fill="white"/><circle cx="74.5" cy="49" r="2" fill="white"/>
+            <path d="M55 64 Q60 59 65 64 Q63 70 60 70 Q57 70 55 64Z" fill="#49352f"/>
+            <path d="M54 73 Q60 78 66 73" fill="none" stroke="#70473a" strokeWidth="2" strokeLinecap="round"/>
+            <path d="M36 82 Q60 72 84 82 L91 106 L29 106Z" fill="#f7f2e7" stroke="#314e4a" strokeWidth="2.5"/>
+            <path d="M60 82 L60 105" stroke="#b9653f" strokeWidth="2"/>
+            <path d="M49 83 L60 93 L71 83" fill="none" stroke="#d5bd92" strokeWidth="2"/>
+            <path d="M51 88 Q43 88 45 98 Q47 105 54 100" fill="none" stroke="#b9653f" strokeWidth="3"/>
+            <circle cx="54" cy="99" r="3" fill="#d5bd92" stroke="#314e4a" strokeWidth="1.5"/>
+            <path d="M76 88 L87 84 L92 100 L81 103Z" fill="#d9c39d" stroke="#314e4a" strokeWidth="1.5"/>
+            <path d="M82 91 L88 89 M83 96 L89 94" stroke="#52776d" strokeWidth="1.5"/>
+            <path d="M41 25 Q60 13 79 25" fill="none" stroke="#f0c18f" strokeWidth="3" strokeLinecap="round"/>
+            <path d="M55 17 L60 9 L65 17" fill="#d6bd91" stroke="#563c34" strokeWidth="1.5"/>
+          </svg>
+        </span>
+        <span className="redpanda-label">{open ? "Close Atlas" : "Meet Atlas"}</span>
+        <i aria-hidden="true"/>
+      </button>
+    </div>
+  );
 }
