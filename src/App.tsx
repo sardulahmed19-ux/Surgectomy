@@ -52,7 +52,7 @@ const questions = [
   }
 ];
 
-type Page = "overview" | "clinicals" | "anatomy" | "assessment" | "departments" | "governance";
+type Page = "overview" | "clinicals" | "surgicals" | "mindmap" | "practicals" | "anatomy" | "assessment" | "departments" | "governance";
 
 export default function App() {
   const [page, setPage] = useState<Page>("overview");
@@ -182,51 +182,27 @@ export default function App() {
 
 
           {page === "overview" && (
-            <main className="clinical-home" aria-label="Surgectomy home">
-              <button
-                className="clinical-hero-button"
-                onClick={() => navigate("clinicals")}
-                aria-label="Enter Clinicals"
-              >
-                <span className="clinical-hero-kicker">SURGECTOMY</span>
-                <span className="clinical-hero-title">Clinicals</span>
-                <span className="clinical-hero-enter">
-                  ENTER <span aria-hidden="true">↗</span>
-                </span>
-
-                <svg
-                  className="clinical-stethoscope"
-                  viewBox="0 0 320 320"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M82 42v70c0 51 31 82 78 82s78-31 78-82V42"
-                    stroke="currentColor"
-                    strokeWidth="13"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M55 42h54M211 42h54"
-                    stroke="currentColor"
-                    strokeWidth="13"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M160 194v25c0 35 25 61 59 61h13"
-                    stroke="currentColor"
-                    strokeWidth="13"
-                    strokeLinecap="round"
-                  />
-                  <circle
-                    cx="252" cy="280" r="25"
-                    stroke="currentColor" strokeWidth="13"
-                  />
-                  <circle cx="82" cy="35" r="17" fill="currentColor" />
-                  <circle cx="238" cy="35" r="17" fill="currentColor" />
-                </svg>
-              </button>
-            </main>
+            <section className="module-home" aria-label="Learning modules">
+              <div className="module-grid">
+                <button className="module-tile module-clinicals" onClick={() => navigate("clinicals")}>
+                  <span>CLINICALS</span>
+                  <i aria-hidden="true">↗</i>
+                </button>
+                <button className="module-tile module-surgicals" onClick={() => navigate("surgicals")}>
+                  <span>SURGICALS</span>
+                  <i aria-hidden="true">↗</i>
+                </button>
+                <button className="module-tile module-mindmap" onClick={() => navigate("mindmap")}>
+                  <span className="module-short">M.M</span>
+                  <span>MED MIND MAP</span>
+                  <i aria-hidden="true">↗</i>
+                </button>
+                <button className="module-tile module-practicals" onClick={() => navigate("practicals")}>
+                  <span>PRACTICALS</span>
+                  <i aria-hidden="true">↗</i>
+                </button>
+              </div>
+            </section>
           )}
 
           {page === "clinicals" && (
@@ -240,6 +216,16 @@ export default function App() {
                 onClick={() => navigate("overview")}
               >
                 ← Home
+              </button>
+            </section>
+          )}
+
+          {(["surgicals", "mindmap", "practicals"] as Page[]).includes(page) && (
+            <section className="module-placeholder">
+              <span className="module-placeholder-kicker">SURGECTOMY / LEARNING SPACE</span>
+              <h1>{page === "surgicals" ? "Surgicals" : page === "mindmap" ? "Med Mind Map" : "Practicals"}</h1>
+              <button className="module-back" onClick={() => navigate("overview")}>
+                ← Back to modules
               </button>
             </section>
           )}
@@ -415,6 +401,24 @@ function StudyBuddy({ page, onNavigate }: { page: Page; onNavigate: (page: Page)
       title: "Clinical learning",
       text: "Your clinical learning space is ready for new modules.",
       action: "Return home",
+      target: "overview"
+    },
+    surgicals: {
+      title: "Surgicals",
+      text: "Explore the surgical learning space.",
+      action: "Back to modules",
+      target: "overview"
+    },
+    mindmap: {
+      title: "Med Mind Map",
+      text: "Explore connected medical concepts.",
+      action: "Back to modules",
+      target: "overview"
+    },
+    practicals: {
+      title: "Practicals",
+      text: "Explore practical learning and demonstrations.",
+      action: "Back to modules",
       target: "overview"
     },
     overview: { title: "Ready for an adventure?", text: "Let's explore the human body! Pick an anatomical region and discover something new.", action: "Explore anatomy", target: "anatomy" },
