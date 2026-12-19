@@ -1482,3 +1482,25 @@ footer {
     cursor: pointer;
   }
 }
+
+/* Refined mobile sidebar close button */
+@media (max-width: 760px) {
+  .sidebar-close {
+    top: 118px;
+    right: 17px;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(218, 190, 145, .42);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .045);
+    color: #d9c49d;
+    font-family: Arial, sans-serif;
+    font-size: 23px;
+    font-weight: 300;
+    box-shadow: none;
+  }
+
+  .sidebar-close:active {
+    background: rgba(255, 255, 255, .13);
+  }
+}
