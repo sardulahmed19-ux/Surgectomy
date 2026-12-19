@@ -1437,3 +1437,48 @@ footer {
   }
 }
 
+
+/* MOBILE SIDEBAR CLOSE CONTROL */
+
+.sidebar-close {
+  display: none;
+  position: absolute;
+  top: 17px;
+  right: 15px;
+  z-index: 22;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(222,210,175,.35);
+  border-radius: 50%;
+  background: rgba(255,255,255,.08);
+  color: #f3ead8;
+  font-size: 29px;
+  cursor: pointer;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .sidebar {
+    z-index: 20;
+  }
+
+  .sidebar-close {
+    display: flex;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 19;
+    border: 0;
+    padding: 0;
+    background: rgba(8,23,26,.48);
+    cursor: pointer;
+  }
+}

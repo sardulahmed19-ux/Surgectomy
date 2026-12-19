@@ -118,6 +118,11 @@ export default function App() {
   return (
     <div className={`shell ${page === "overview" ? "home-only" : ""}`}>
       <aside className={`sidebar ${menuOpen ? "open" : ""}`}>
+        <button
+          className="sidebar-close"
+          onClick={() => setMenuOpen(false)}
+          aria-label="Close navigation"
+        >×</button>
         <div className="brand">
           <span className="brand-mark">S</span>
           <div>
@@ -151,6 +156,13 @@ export default function App() {
           </div>
         </div>
       </aside>
+      {menuOpen && (
+        <button
+          className="sidebar-backdrop"
+          onClick={() => setMenuOpen(false)}
+          aria-label="Close navigation"
+        />
+      )}
 
       <main className="main">
         <header className="topbar">
