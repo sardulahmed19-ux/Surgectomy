@@ -1765,3 +1765,129 @@ footer {
   }
 }
 
+
+
+/* Medicine Mind Maps — playful visual revision identity */
+.module-mindmap {
+  --tile-accent: #a58acb;
+  position: relative;
+  isolation: isolate;
+  gap: 7px;
+  border-color: #ded5ee;
+  background:
+    radial-gradient(circle at 82% 15%, rgba(190,165,224,.34), transparent 34%),
+    linear-gradient(145deg, #fbf8ff 0%, #f1ebfb 58%, #e9f1ed 100%);
+}
+.module-mindmap::after {
+  content: "";
+  position: absolute;
+  width: 145px;
+  height: 145px;
+  right: -54px;
+  bottom: -72px;
+  border: 1px solid rgba(133,105,174,.18);
+  border-radius: 50%;
+  box-shadow: 0 0 0 13px rgba(133,105,174,.045), 0 0 0 27px rgba(133,105,174,.035);
+  pointer-events: none;
+}
+.module-mindmap .mindmap-orbit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 2px;
+  border: 1px solid #cbb9e3;
+  border-radius: 16px;
+  background: rgba(255,255,255,.76);
+  color: #8064a8;
+  box-shadow: 0 5px 14px rgba(100,76,135,.10);
+  transform: rotate(-7deg);
+}
+.module-mindmap .mindmap-orbit > span { font-size: 27px; line-height: 1; }
+.module-mindmap .mindmap-orbit i,
+.module-mindmap .mindmap-orbit b {
+  position: absolute;
+  font-style: normal;
+  font-weight: 500;
+  color: #b18acb;
+}
+.module-mindmap .mindmap-orbit i { top: -8px; right: -8px; font-size: 17px; }
+.module-mindmap .mindmap-orbit b { bottom: -5px; left: -7px; font-size: 16px; }
+.module-mindmap .mindmap-card-kicker {
+  color: #8c75ad;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+.module-mindmap .mindmap-card-title {
+  color: #3d3551;
+  font-size: clamp(18px, 2vw, 25px);
+  font-weight: 750;
+  letter-spacing: -.5px;
+  line-height: 1.05;
+}
+.module-mindmap .mindmap-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #837695;
+  font-size: 9px;
+  font-weight: 600;
+}
+.module-mindmap .mindmap-card-foot i { margin: 0; color: #8064a8; font-size: 14px; }
+
+.mindmap-space { width: 100%; max-width: 1120px; margin: 0 auto; padding: clamp(16px, 3vw, 34px) 0; }
+.mindmap-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr);
+  align-items: center;
+  gap: 22px;
+  min-height: 360px;
+  overflow: hidden;
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid #e2d8ed;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 77% 48%, rgba(183,160,216,.22), transparent 42%),
+    linear-gradient(125deg, #fbf9ff 0%, #f3eefb 55%, #edf4ef 100%);
+  box-shadow: 0 14px 38px rgba(72,57,94,.06);
+}
+.mindmap-hero-copy { position: relative; z-index: 2; max-width: 570px; }
+.mindmap-eyebrow { display: block; margin-top: 26px; color: #8c75ad; font-size: 9px; font-weight: 800; letter-spacing: 2px; }
+.mindmap-hero h1 { margin: 12px 0; color: #39334a; font-size: clamp(36px, 5vw, 58px); font-weight: 650; letter-spacing: -2px; line-height: 1.02; }
+.mindmap-hero h1 em { color: #9275b5; font-family: Georgia, serif; font-weight: 500; }
+.mindmap-hero-copy > p { max-width: 490px; color: #716a7e; font-size: 13px; line-height: 1.8; }
+.mindmap-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.mindmap-tags span { padding: 7px 12px; border: 1px solid #ded2eb; border-radius: 30px; background: rgba(255,255,255,.65); color: #78648f; font-size: 10px; font-weight: 650; }
+.mindmap-preview { position: relative; width: min(100%, 410px); aspect-ratio: 1.15; justify-self: center; }
+.mindmap-node { position: absolute; z-index: 2; display: grid; place-items: center; min-width: 92px; padding: 12px 13px; border: 1px solid #d9cce9; border-radius: 13px; background: rgba(255,255,255,.91); color: #625477; box-shadow: 0 8px 20px rgba(91,72,116,.09); font-size: 9px; font-weight: 800; letter-spacing: .7px; }
+.mindmap-node.node-center { top: 39%; left: 37%; min-width: 105px; padding: 17px 12px; border-color: #bba5d8; border-radius: 18px; background: #8064a8; color: white; font-size: 12px; box-shadow: 0 10px 24px rgba(104,79,139,.24); }
+.mindmap-node.node-top { top: 3%; left: 38%; }
+.mindmap-node.node-left { top: 40%; left: 0; }
+.mindmap-node.node-right { top: 40%; right: 0; }
+.mindmap-node.node-bottom { bottom: 2%; left: 38%; }
+.mindmap-line { position: absolute; z-index: 1; top: 50%; left: 50%; width: 2px; height: 31%; background: linear-gradient(#c6b2df,#d9d0e7); transform-origin: top center; }
+.mindmap-line.line-a { transform: rotate(0deg) translateY(-100%); }
+.mindmap-line.line-b { transform: rotate(90deg) translateY(-100%); }
+.mindmap-line.line-c { transform: rotate(180deg) translateY(-100%); }
+.mindmap-line.line-d { transform: rotate(270deg) translateY(-100%); }
+.mindmap-coming { display: flex; align-items: center; gap: 18px; margin-top: 18px; padding: 22px 24px; border: 1px solid #e5dfeb; border-radius: 17px; background: rgba(255,255,255,.76); }
+.mindmap-coming-icon { display: grid; flex: 0 0 43px; place-items: center; width: 43px; height: 43px; border-radius: 14px; background: #f0eafa; color: #896eae; font-size: 22px; }
+.mindmap-coming > div { flex: 1; min-width: 0; }
+.mindmap-coming-label { color: #9279b1; font-size: 8px; font-weight: 800; letter-spacing: 1.5px; }
+.mindmap-coming h2 { margin: 5px 0; color: #40384f; font-size: 20px; }
+.mindmap-coming p { margin: 0; color: #777181; font-size: 11px; line-height: 1.6; }
+@media (max-width: 760px) {
+  .mindmap-hero { grid-template-columns: 1fr; gap: 8px; padding: 25px 20px; }
+  .mindmap-eyebrow { margin-top: 20px; }
+  .mindmap-preview { width: min(100%, 340px); margin: 0 auto; }
+  .mindmap-coming { align-items: flex-start; flex-wrap: wrap; padding: 18px; }
+  .mindmap-coming > div { flex-basis: calc(100% - 62px); }
+  .mindmap-coming > button { margin-left: 60px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .module-mindmap .mindmap-orbit { transform: none; }
+}
