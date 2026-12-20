@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" role="img" aria-labelledby="title description">
+  <title id="title">Synthetic patient illustration</title>
+  <desc id="description">Original neutral patient silhouette used for fictional learning cases.</desc>
+  <rect width="320" height="260" rx="30" fill="#e8efeb"/>
+  <circle cx="160" cy="102" r="45" fill="#d39a72"/>
+  <path d="M116 101c2-43 23-62 48-62 30 0 47 21 48 62-16-9-28-27-33-42-13 19-32 33-63 42Z" fill="#263e43"/>
+  <path d="M80 238c4-54 34-83 80-83s76 29 80 83H80Z" fill="#52776d"/>
+  <path d="m133 158 27 32 27-32" fill="#f3eee2"/>
+  <circle cx="145" cy="107" r="3" fill="#263e43"/>
+  <circle cx="175" cy="107" r="3" fill="#263e43"/>
+  <path d="M148 127c8 7 16 7 24 0" fill="none" stroke="#70473a" stroke-linecap="round" stroke-width="3"/>
+</svg>
