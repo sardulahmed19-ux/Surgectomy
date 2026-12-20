@@ -240,10 +240,11 @@ export default function App() {
                   <span>SURGICALS</span>
                   <i aria-hidden="true">↗</i>
                 </button>
-                <button className="module-tile module-mindmap" onClick={() => navigate("mindmap")}>
-                  <span className="module-short">M.M</span>
-                  <span>MED MIND MAP</span>
-                  <i aria-hidden="true">↗</i>
+                <button className="module-tile module-mindmap" onClick={() => navigate("mindmap")} aria-label="Open Medicine Mind Maps">
+                  <span className="mindmap-orbit" aria-hidden="true"><span>✳</span><i>✦</i><b>✧</b></span>
+                  <span className="mindmap-card-kicker">VISUAL REVISION</span>
+                  <span className="mindmap-card-title">MEDICINE<br />MIND MAPS</span>
+                  <span className="mindmap-card-foot">Connect the concepts <i aria-hidden="true">↗</i></span>
                 </button>
                 <button className="module-tile module-practicals" onClick={() => navigate("practicals")}>
                   <span>PRACTICALS</span>
@@ -268,10 +269,41 @@ export default function App() {
             </section>
           )}
 
-          {(["surgicals", "mindmap", "practicals"] as Page[]).includes(page) && (
+          {page === "mindmap" && (
+            <section className="mindmap-space" aria-labelledby="mindmap-heading">
+              <div className="mindmap-hero">
+                <div className="mindmap-hero-copy">
+                  <span className="module-placeholder-kicker">SURGECTOMY / VISUAL LEARNING</span>
+                  <span className="mindmap-eyebrow">SEE THE BIG PICTURE</span>
+                  <h1 id="mindmap-heading">Medicine, <em>mapped.</em></h1>
+                  <p>Turn complex medical topics into clear, connected ideas. A visual revision space for linking mechanisms, signs, investigations and management.</p>
+                  <div className="mindmap-tags"><span>Understand</span><span>Connect</span><span>Recall</span></div>
+                </div>
+                <div className="mindmap-preview" aria-label="Illustration of a connected medical mind map">
+                  <span className="mindmap-node node-top">CAUSES</span>
+                  <span className="mindmap-node node-left">MECHANISM</span>
+                  <span className="mindmap-node node-center">TOPIC</span>
+                  <span className="mindmap-node node-right">CLINICAL</span>
+                  <span className="mindmap-node node-bottom">RECALL</span>
+                  <i className="mindmap-line line-a" /><i className="mindmap-line line-b" /><i className="mindmap-line line-c" /><i className="mindmap-line line-d" />
+                </div>
+              </div>
+              <div className="mindmap-coming">
+                <span className="mindmap-coming-icon" aria-hidden="true">✦</span>
+                <div>
+                  <span className="mindmap-coming-label">YOUR VISUAL REVISION LIBRARY</span>
+                  <h2>Big topics. Beautifully connected.</h2>
+                  <p>Medicine mind maps will be organised here by subject and topic, making it easier to see how the pieces fit together.</p>
+                </div>
+                <Button label="Back to learning home" variant="secondary" onClick={() => navigate("overview")} />
+              </div>
+            </section>
+          )}
+
+          {(["surgicals", "practicals"] as Page[]).includes(page) && (
             <section className="module-placeholder">
               <span className="module-placeholder-kicker">SURGECTOMY / LEARNING SPACE</span>
-              <h1>{page === "surgicals" ? "Surgicals" : page === "mindmap" ? "Med Mind Map" : "Practicals"}</h1>
+              <h1>{page === "surgicals" ? "Surgicals" : "Practicals"}</h1>
               <EmptyState
                 title="No learning modules are available here yet"
                 description="This learning space is a navigation entry only. No content or simulation is provided."
