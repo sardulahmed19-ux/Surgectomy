@@ -10,6 +10,10 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@astryxdesign/cli": "0.7.29",
+    "@astryxdesign/core": "0.7.29",
+    "@astryxdesign/theme-neutral": "0.7.29",
+    "@stylexjs/stylex": "0.19.2",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },

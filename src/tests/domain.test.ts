@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { can, canEnterEnvironment } from "../domain/permissions";
 import {
   getProgress,
+  getAuditEvents,
   completeTopic,
   completionRate,
   saveAttempt
@@ -43,6 +44,14 @@ describe("Learning progress", () => {
     completeTopic(student, "peritoneum");
     const result = completeTopic(student, "peritoneum");
     expect(result.completedTopicIds).toEqual(["peritoneum"]);
+    expect(getAuditEvents().filter((event) => event.action === "topic.completed")).toHaveLength(1);
+  });
+
+  it("ignores malformed browser data without throwing", () => {
+    localStorage.setItem("surgectomy.progress.v1", JSON.stringify({ completedTopicIds: [4], assessmentAttempts: [] }));
+    localStorage.setItem("surgectomy.audit.v1", JSON.stringify({ unexpected: true }));
+    expect(getProgress().completedTopicIds).toEqual([]);
+    expect(getAuditEvents()).toEqual([]);
   });
 
   it("calculates completion percentage", () => {

@@ -1,6 +1,6 @@
 # SURGECTOMY
 
-Medical education and simulation platform foundation.
+Regional anatomy learning and formative assessment prototype for educational use.
 
 ## Current implementation
 
@@ -11,6 +11,8 @@ Medical education and simulation platform foundation.
 - Initial speciality registry
 - Local audit demonstration
 - Explicitly disabled clinical and hospital environments
+- ASTRYX Core with the Neutral theme
+- URL-hash navigation for direct links to the existing learning areas
 
 ## Run
 
@@ -19,7 +21,7 @@ npm install
 npm run dev
 ```
 
-Open port 4173 in GitHub Codespaces.
+Open port 4173 in your browser.
 
 ## Verify
 
