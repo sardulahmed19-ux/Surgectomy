@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 type Stage = "intro" | "basics" | "vitals" | "history" | "exam" | "tests" | "results" | "diagnosis" | "treatment" | "reward" | "review";
 type Case = { id: string; specialty: string; title: string; summary: string; patient: string; age: string; sex: string; complaint: string; level: string; diagnosis: string; options: string[]; tests: { group: string; icon: string; items: string[] }[]; treatments: { group: string; icon: string; items: string[] }[] };
