@@ -232,7 +232,7 @@ export default function App() {
                 <p>Explore the available learning area. Additional spaces are shown for orientation and will open when content is available.</p>
               </div>
               <div className="module-grid">
-                <button className="module-tile module-clinicals" onClick={() => navigate("clinicals")}>
+                <button className="module-tile module-clinicals" onClick={() => { window.open(`${window.location.pathname}${window.location.search}#clinicals`, "_blank", "noopener,noreferrer"); }}>
                   <svg className="module-art module-art-stethoscope" viewBox="0 0 180 180" fill="none" aria-hidden="true">
                     <path d="M48 22v39c0 25 17 42 42 42s42-17 42-42V22" />
                     <path d="M37 22h22M121 22h22M48 22v-8m84 8v-8" />
