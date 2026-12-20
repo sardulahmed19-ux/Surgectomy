@@ -241,7 +241,7 @@ export default function App() {
                   <i aria-hidden="true">↗</i>
                 </button>
                 <button className="module-tile module-mindmap" onClick={() => navigate("mindmap")} aria-label="Open Medicine Mind Maps">
-                  <span className="mindmap-orbit" aria-hidden="true"><span>✳</span><i>✦</i><b>✧</b></span>
+                  <span className="mindmap-orbit" aria-hidden="true">✧</span>
                   <span className="mindmap-card-kicker">VISUAL REVISION</span>
                   <span className="mindmap-card-title">MEDICINE<br />MIND MAPS</span>
                   <span className="mindmap-card-foot">Connect the concepts <i aria-hidden="true">↗</i></span>
