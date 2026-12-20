@@ -2,6 +2,7 @@ import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../App";
+import { clinicalCases, clinicalInventory, clinicalSpecialties, validateClinicalCase } from "../clinical/cases";
 
 const roots: Array<{ root: Root; host: HTMLElement }> = [];
 (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -65,10 +66,40 @@ describe("Surgectomy application flows", () => {
     expect(host.textContent).toContain("No specialities match this search");
   });
 
-  it("explains that clinical learning is unavailable", () => {
+  it("offers the full specialty library and searchable case learning", () => {
+    expect(clinicalCases.flatMap(validateClinicalCase)).toEqual([]);
     const host = renderAt("#clinicals");
-    expect(host.textContent).toContain("Clinical learning is not available in this prototype");
-    expect(host.textContent).not.toContain("clinical learning space is ready");
+    expect(host.textContent).toContain("Specialty case library");
+    expect(host.textContent).toContain("General Medicine");
+    expect(host.textContent).toContain("Forensic Medicine");
+    expect(clinicalCases).toHaveLength(37);
+    expect(clinicalSpecialties).toHaveLength(34);
+    expect(clinicalInventory.cases.every((item) => item.requiredSectionsComplete)).toBe(true);
+    for (const required of ["General Medicine", "General Surgery", "Obstetrics and Gynaecology", "Paediatrics", "Orthopaedics", "Ophthalmology", "ENT", "Community Medicine", "Dermatology", "Psychiatry", "Anaesthesiology", "Emergency Medicine", "Cardiology", "Neurology", "Pulmonology", "Gastroenterology", "Nephrology", "Urology", "Endocrinology", "Infectious Diseases", "Haematology", "Oncology", "Rheumatology", "Radiology", "Forensic Medicine"]) {
+      expect(clinicalSpecialties).toContain(required);
+    }
+    expect(clinicalCases.flatMap(validateClinicalCase)).toEqual([]);
+  });
+
+  it("completes an investigation, diagnosis, management and review pathway", () => {
+    const host = renderAt("#clinicals/appendicitis");
+    click(Array.from(host.querySelectorAll<HTMLButtonElement>("button")).find((button) => button.textContent?.includes("Meet the patient")) ?? null);
+    click(Array.from(host.querySelectorAll<HTMLButtonElement>("button")).find((button) => button.textContent?.includes("Choose investigations")) ?? null);
+    click(Array.from(host.querySelectorAll<HTMLButtonElement>("button")).find((button) => button.textContent?.includes("Add to tray")) ?? null);
+    expect(host.textContent).toContain("Synthetic result");
+    click(Array.from(host.querySelectorAll<HTMLButtonElement>("button")).find((button) => button.textContent?.includes("Consider the differential")) ?? null);
+    click(host.querySelector<HTMLInputElement>('input[name="diagnosis-appendicitis"]'));
+    click(Array.from(host.querySelectorAll<HTMLButtonElement>("button")).find((button) => button.textContent?.includes("Check my diagnosis")) ?? null);
+    click(Array.from(host.querySelectorAll<HTMLButtonElement>("button")).find((button) => button.textContent?.includes("Build a safe plan")) ?? null);
+    host.querySelectorAll<HTMLInputElement>(".clinical-actions input[type=checkbox]").forEach((input, index) => { if (index < 3) click(input); });
+    click(Array.from(host.querySelectorAll<HTMLButtonElement>("button")).find((button) => button.textContent?.includes("Check my plan")) ?? null);
+    click(Array.from(host.querySelectorAll<HTMLButtonElement>("button")).find((button) => button.textContent?.includes("Open full case review")) ?? null);
+    click(Array.from(host.querySelectorAll<HTMLButtonElement>("button")).find((button) => button.textContent?.includes("Complete case and claim")) ?? null);
+    const progress = JSON.parse(localStorage.getItem("surgectomy.clinical-progress.v1") ?? "{}");
+    expect(progress.completedCaseIds).toEqual(["appendicitis"]);
+    expect(progress.xp).toBe(50);
+    expect(progress.coins).toBe(15);
+    expect(host.textContent).toContain("Completed learning review");
   });
 
   it("shows a storage error when a topic cannot be saved", () => {

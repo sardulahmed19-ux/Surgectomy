@@ -10,9 +10,13 @@ Regional anatomy learning and formative assessment prototype for educational use
 - Formative assessment
 - Initial speciality registry
 - Local audit demonstration
-- Explicitly disabled clinical and hospital environments
+- Interactive clinical case studio with structured synthetic cases
+- Local case progress, saved cases and first-completion rewards
+- Clinical and hospital environments remain disabled for clinical operations
 - ASTRYX Core with the Neutral theme
 - URL-hash navigation for direct links to the existing learning areas
+
+The Clinicals learning studio currently includes structured educational drafts for 37 cases across 34 specialties. Every case is synthetic and marked for qualified clinical review. The structured inventory is exported as `clinicalInventory` from `src/clinical/cases.ts`; patient-specific advice, prescribing and clinical workflows are not provided.
 
 ## Run
 
