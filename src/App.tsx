@@ -5,6 +5,7 @@ import { TextInput } from "@astryxdesign/core/TextInput";
 import type { AnatomyTopic, Environment, User } from "./domain/models";
 import { regions, topics } from "./content/anatomy";
 import { departments } from "./content/departments";
+import ClinicalExperience from "./clinical/ClinicalExperience";
 import {
   getProgress,
   getAuditEvents,
@@ -13,7 +14,6 @@ import {
   saveAttempt,
 } from "./domain/progress";
 import { can, canEnterEnvironment } from "./domain/permissions";
-import Clinicals from "./Clinicals";
 
 const user: User = {
   id: "local-demo-user",
@@ -61,7 +61,7 @@ type Page = "overview" | "clinicals" | "surgicals" | "mindmap" | "practicals" | 
 const pages: Page[] = ["overview", "clinicals", "surgicals", "mindmap", "practicals", "anatomy", "assessment", "departments", "governance"];
 
 function pageFromHash(hash: string): Page {
-  const candidate = hash.replace(/^#\/?/, "");
+  const candidate = hash.replace(/^#\/?/, "").split("/")[0];
   return pages.includes(candidate as Page) ? candidate as Page : "overview";
 }
 
@@ -152,6 +152,7 @@ export default function App() {
 
   const nav: { id: Page; label: string; icon: string }[] = [
     { id: "overview", label: "Overview", icon: "⌂" },
+    { id: "clinicals", label: "Clinicals", icon: "✚" },
     { id: "anatomy", label: "Anatomy lab", icon: "✳" },
     { id: "assessment", label: "Assessments", icon: "▤" },
     { id: "departments", label: "Department registry", icon: "⌘" },
@@ -285,7 +286,7 @@ export default function App() {
             </section>
           )}
 
-          {page === "clinicals" && <Clinicals /> }
+          {page === "clinicals" && <ClinicalExperience onBack={() => navigate("overview")} />}
 
           {page === "mindmap" && (
             <section className="mindmap-space" aria-labelledby="mindmap-heading">
@@ -491,7 +492,7 @@ export default function App() {
           )}
 
           <footer>SURGECTOMY · MEDICAL EDUCATION <span>Educational use only · Not for clinical decision-making</span></footer>
-          <StudyBuddy page={page} onNavigate={navigate} />
+          {page !== "clinicals" && <StudyBuddy page={page} onNavigate={navigate} />}
         </div>
       </main>
     </div>
