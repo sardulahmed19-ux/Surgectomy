@@ -13,6 +13,7 @@ import {
   saveAttempt,
 } from "./domain/progress";
 import { can, canEnterEnvironment } from "./domain/permissions";
+import Clinicals from "./Clinicals";
 
 const user: User = {
   id: "local-demo-user",
@@ -232,7 +233,7 @@ export default function App() {
                 <p>Explore the available learning area. Additional spaces are shown for orientation and will open when content is available.</p>
               </div>
               <div className="module-grid">
-                <button className="module-tile module-clinicals" onClick={() => navigate("clinicals")}>
+                <button className="module-tile module-clinicals" onClick={() => { window.open(`${window.location.pathname}${window.location.search}#clinicals`, "_blank", "noopener,noreferrer"); }}>
                   <svg className="module-art module-art-stethoscope" viewBox="0 0 180 180" fill="none" aria-hidden="true">
                     <path d="M48 22v39c0 25 17 42 42 42s42-17 42-42V22" />
                     <path d="M37 22h22M121 22h22M48 22v-8m84 8v-8" />
@@ -284,16 +285,7 @@ export default function App() {
             </section>
           )}
 
-          {page === "clinicals" && (
-            <section className="clinical-entry" aria-labelledby="clinical-heading">
-              <h1 id="clinical-heading">Clinicals</h1>
-              <EmptyState
-                title="Clinical learning is not available in this prototype"
-                description="This area has no clinical workflow or modules. Clinical environments remain disabled."
-                actions={<Button label="Return to overview" variant="secondary" onClick={() => navigate("overview")} />}
-              />
-            </section>
-          )}
+          {page === "clinicals" && <Clinicals /> }
 
           {page === "mindmap" && (
             <section className="mindmap-space" aria-labelledby="mindmap-heading">
