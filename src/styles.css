@@ -1993,3 +1993,57 @@ footer {
 .module-mindmap .mindmap-card-foot i {
   display: none !important;
 }
+
+
+/* Subtle realistic instrument illustrations for each learning module */
+.module-art {
+  position: absolute;
+  z-index: 0;
+  right: -8px;
+  bottom: -18px;
+  width: clamp(112px, 15vw, 158px);
+  height: auto;
+  overflow: visible;
+  stroke: var(--tile-art);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .27;
+  filter: drop-shadow(0 7px 9px rgba(55, 66, 66, .08));
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.module-clinicals { --tile-art: #477f9d; }
+.module-surgicals { --tile-art: #527e60; }
+.module-mindmap { --tile-art: #8064a8; }
+.module-practicals { --tile-art: #a77b3f; }
+.module-tile:hover .module-art {
+  opacity: .36;
+  transform: translate(-3px, -3px) rotate(-2deg);
+}
+.module-tile > span {
+  position: relative;
+  z-index: 2;
+}
+.module-mindmap .module-art-brain {
+  right: -9px;
+  bottom: -13px;
+  width: clamp(104px, 13vw, 140px);
+  opacity: .20;
+}
+.module-mindmap .mindmap-orbit { display: none; }
+@media (max-width: 760px) {
+  .module-art {
+    right: -12px;
+    bottom: -12px;
+    width: 116px;
+    opacity: .25;
+  }
+  .module-mindmap .module-art-brain {
+    width: 108px;
+    opacity: .19;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .module-art { transition: none; }
+}
