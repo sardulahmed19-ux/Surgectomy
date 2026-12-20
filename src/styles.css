@@ -1986,3 +1986,10 @@ footer {
   .module-tile { transition: none; }
   .module-mindmap .mindmap-orbit { transform: none; }
 }
+
+
+/* Keep learning module cards clean: remove decorative arrow glyphs */
+.module-tile > i,
+.module-mindmap .mindmap-card-foot i {
+  display: none !important;
+}
