@@ -233,22 +233,48 @@ export default function App() {
               </div>
               <div className="module-grid">
                 <button className="module-tile module-clinicals" onClick={() => navigate("clinicals")}>
+                  <svg className="module-art module-art-stethoscope" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+                    <path d="M48 22v39c0 25 17 42 42 42s42-17 42-42V22" />
+                    <path d="M37 22h22M121 22h22M48 22v-8m84 8v-8" />
+                    <path d="M90 103v13c0 17 11 29 28 29h10" />
+                    <circle cx="143" cy="145" r="14" />
+                    <path d="M137 145h12m-6-6v12" />
+                    <path d="M48 61c0 17 8 27 21 33m63-33c0 17-8 27-21 33" />
+                  </svg>
                   <span>CLINICALS</span>
-                  <i aria-hidden="true">↗</i>
                 </button>
                 <button className="module-tile module-surgicals" onClick={() => navigate("surgicals")}>
+                  <svg className="module-art module-art-scalpel" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+                    <path d="M34 135 112 57l18 18-78 78-18-18Z" />
+                    <path d="m112 57 19-19 18 18-19 19M34 135l-8 20 26-2" />
+                    <path d="m123 46 18 18M43 126l18 18M53 116l18 18M63 106l18 18" />
+                    <path d="M130 38 151 17l12 12-21 21" />
+                    <path d="m26 155 9-20 18 18-27 2Z" />
+                  </svg>
                   <span>SURGICALS</span>
-                  <i aria-hidden="true">↗</i>
                 </button>
                 <button className="module-tile module-mindmap" onClick={() => navigate("mindmap")} aria-label="Open Medicine Mind Maps">
-                  <span className="mindmap-orbit" aria-hidden="true">✧</span>
+                  <svg className="module-art module-art-brain" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+                    <path d="M87 39c-9-16-31-12-34 5-17-3-27 17-17 30-13 12-6 33 10 37-3 18 17 30 31 20 8 12 25 10 30-3V45c-5-9-13-11-20-6Z" />
+                    <path d="M93 39c9-16 31-12 34 5 17-3 27 17 17 30 13 12 6 33-10 37 3 18-17 30-31 20-8 12-25 10-30-3V45c5-9 13-11 20-6Z" />
+                    <path d="M90 39v91M57 57c13 0 18 9 17 20m-34 0c12-5 21 1 22 12m-8 22c11-8 21-5 26 5m43-59c-13 0-18 9-17 20m34 0c-12-5-21 1-22 12m8 22c-11-8-21-5-26 5" />
+                    <circle cx="90" cy="90" r="5" />
+                  </svg>
                   <span className="mindmap-card-kicker">VISUAL REVISION</span>
                   <span className="mindmap-card-title">MEDICINE<br />MIND MAPS</span>
-                  <span className="mindmap-card-foot">Connect the concepts <i aria-hidden="true">↗</i></span>
+                  <span className="mindmap-card-foot">Connect the concepts</span>
                 </button>
                 <button className="module-tile module-practicals" onClick={() => navigate("practicals")}>
+                  <svg className="module-art module-art-microscope" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+                    <path d="m65 29 17-10 31 49-17 11-31-50Z" />
+                    <path d="m59 34 29-18m-22 30 29-18M100 76l-13 8m26-16 14-9" />
+                    <path d="M111 77c18 12 22 33 11 48-8 11-21 16-35 13" />
+                    <path d="M82 90c-15 5-24 19-24 35 0 19 15 34 34 34h44" />
+                    <path d="M74 91 55 73l-11 11 19 19m62-50 13-9 11 14-13 9" />
+                    <path d="M91 133h33m-47 26h73M111 76l-8-13" />
+                    <circle cx="93" cy="124" r="7" />
+                  </svg>
                   <span>PRACTICALS</span>
-                  <i aria-hidden="true">↗</i>
                 </button>
               </div>
               <div className="module-home-primary">
