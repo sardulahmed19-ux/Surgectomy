@@ -167,7 +167,7 @@ function CaseWorkspace(props: {
       <header className="clinical-case-heading"><section><p className="clinical-kicker">SYNTHETIC PATIENT · DRAFT CONTENT · CLINICAL REVIEW REQUIRED · {item.minutes} MINUTES</p><h1 id="case-title">{item.title}</h1><p>{item.presentation}</p></section>
         <Button label={props.progress.savedCaseIds.includes(item.id) ? "Saved ★" : "Save case ☆"} variant="secondary" onClick={props.onSave} />
       </header>
-      <nav className="clinical-stage-nav" aria-label="Case steps">{stages.map((step, index) => <Button key={step.id} label={`${index + 1}. ${step.label}`} variant={props.stage === step.id ? "primary" : "secondary"} onClick={() => props.setStage(step.id)} />)}</nav>
+      <nav className="clinical-stage-nav" aria-label="Case steps">{stages.map((step, index) => <Button key={step.id} label={`${index + 1}. ${step.label}`} variant={props.stage === step.id ? "primary" : "secondary"} isDisabled={index > stages.findIndex((entry) => entry.id === props.stage)} onClick={() => props.setStage(step.id)} />)}</nav>
       {props.notice && <p className="clinical-notice" role="status">{props.notice}</p>}
       <section className="clinical-mentor" aria-label="Mentor mode"><strong>MENTOR MODE</strong><p>{props.mentor ? item.mentorHint : "Use a hint when you need a nudge. Your score is based on a safe completed reasoning pathway."}</p><Button label={props.mentor ? "Hide hint" : "Show mentor hint"} variant="secondary" onClick={() => props.setMentor(!props.mentor)} /></section>
 
