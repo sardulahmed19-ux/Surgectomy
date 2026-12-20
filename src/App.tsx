@@ -1,4 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { Button } from "@astryxdesign/core/Button";
+import { EmptyState } from "@astryxdesign/core/EmptyState";
+import { TextInput } from "@astryxdesign/core/TextInput";
 import type { AnatomyTopic, Environment, User } from "./domain/models";
 import { regions, topics } from "./content/anatomy";
 import { departments } from "./content/departments";
@@ -54,30 +57,61 @@ const questions = [
 
 type Page = "overview" | "clinicals" | "surgicals" | "mindmap" | "practicals" | "anatomy" | "assessment" | "departments" | "governance";
 
+const pages: Page[] = ["overview", "clinicals", "surgicals", "mindmap", "practicals", "anatomy", "assessment", "departments", "governance"];
+
+function pageFromHash(hash: string): Page {
+  const candidate = hash.replace(/^#\/?/, "");
+  return pages.includes(candidate as Page) ? candidate as Page : "overview";
+}
+
 export default function App() {
-  const [page, setPage] = useState<Page>("overview");
+  const [page, setPage] = useState<Page>(() => pageFromHash(window.location.hash));
   const [topicId, setTopicId] = useState(topics[0].id);
   const [progress, setProgress] = useState(getProgress);
   const [menuOpen, setMenuOpen] = useState(false);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [submitted, setSubmitted] = useState(false);
   const [notice, setNotice] = useState("");
+  const [departmentQuery, setDepartmentQuery] = useState("");
 
   const topic = useMemo(
     () => topics.find((item) => item.id === topicId) ?? topics[0],
     [topicId]
   );
 
+  useEffect(() => {
+    const syncPage = () => setPage(pageFromHash(window.location.hash));
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("popstate", syncPage);
+    window.addEventListener("hashchange", syncPage);
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      window.removeEventListener("popstate", syncPage);
+      window.removeEventListener("hashchange", syncPage);
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, []);
+
 
   function navigate(next: Page) {
     setPage(next);
     setMenuOpen(false);
     setNotice("");
+    if (pageFromHash(window.location.hash) !== next) {
+      window.history.pushState(null, "", `#${next}`);
+    }
   }
 
   function selectTopic(item: AnatomyTopic) {
     setTopicId(item.id);
-    setProgress(openTopic(user, item.id));
+    try {
+      setProgress(openTopic(user, item.id));
+      setNotice("");
+    } catch {
+      setNotice("This topic is open, but browser storage is unavailable. Progress and audit events could not be saved.");
+    }
   }
 
   function changeEnvironment(environment: Environment) {
@@ -90,21 +124,29 @@ export default function App() {
 
   function submit() {
     if (!can(user, "assessment.submit")) return;
+    if (Object.keys(answers).length !== questions.length) {
+      setNotice("Answer every question before submitting.");
+      return;
+    }
 
     const score = questions.filter(
       (question) => answers[question.id] === question.answer
     ).length;
 
-    saveAttempt(user, {
-      id: crypto.randomUUID(),
-      assessmentId: "abdominal-anatomy-basics",
-      score,
-      total: questions.length,
-      submittedAt: new Date().toISOString()
-    });
-
-    setProgress(getProgress());
-    setSubmitted(true);
+    try {
+      saveAttempt(user, {
+        id: crypto.randomUUID(),
+        assessmentId: "abdominal-anatomy-basics",
+        score,
+        total: questions.length,
+        submittedAt: new Date().toISOString()
+      });
+      setProgress(getProgress());
+      setSubmitted(true);
+      setNotice("");
+    } catch {
+      setNotice("The assessment could not be saved in this browser. Check storage settings and try again.");
+    }
   }
 
   const nav: { id: Page; label: string; icon: string }[] = [
@@ -116,7 +158,7 @@ export default function App() {
   ];
 
   return (
-    <div className={`shell ${page === "overview" ? "home-only" : ""}`}>
+    <div className="shell">
       <aside className={`sidebar ${menuOpen ? "open" : ""}`}>
         <button
           className="sidebar-close"
@@ -132,11 +174,12 @@ export default function App() {
         </div>
 
         <div className="nav-label">EDUCATION ENVIRONMENT</div>
-        <nav aria-label="Main navigation">
+        <nav id="primary-navigation" aria-label="Main navigation">
           {nav.map((item) => (
             <button
               key={item.id}
               className={`nav-item ${page === item.id ? "active" : ""}`}
+              aria-current={page === item.id ? "page" : undefined}
               onClick={() => navigate(item.id)}
             >
               <span>{item.icon}</span>{item.label}
@@ -166,7 +209,7 @@ export default function App() {
 
       <main className="main">
         <header className="topbar">
-          <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">☰</button>
+          <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="primary-navigation">☰</button>
           <span>SURGECTOMY / {page.replace("-", " ")}</span>
           <span className="online"><i /> Education environment</span>
         </header>
@@ -183,6 +226,11 @@ export default function App() {
 
           {page === "overview" && (
             <section className="module-home" aria-label="Learning modules">
+              <div className="module-home-intro">
+                <span className="module-home-kicker">SURGECTOMY / LEARNING ENVIRONMENT</span>
+                <h1>Medical learning, grounded in anatomy.</h1>
+                <p>Explore the available learning area. Additional spaces are shown for orientation and will open when content is available.</p>
+              </div>
               <div className="module-grid">
                 <button className="module-tile module-clinicals" onClick={() => navigate("clinicals")}>
                   <span>CLINICALS</span>
@@ -202,21 +250,21 @@ export default function App() {
                   <i aria-hidden="true">↗</i>
                 </button>
               </div>
+              <div className="module-home-primary">
+                <Button label="Open anatomy lab" variant="primary" onClick={() => navigate("anatomy")} />
+                <p>Start with available regional anatomy topics and a formative knowledge check.</p>
+              </div>
             </section>
           )}
 
           {page === "clinicals" && (
-            <section className="clinical-entry">
-              <div className="clinical-entry-mark" aria-hidden="true">＋</div>
-              <small>SURGECTOMY</small>
-              <h1>Clinicals</h1>
-              <p>The clinical learning space is ready for its first module.</p>
-              <button
-                className="clinical-back-button"
-                onClick={() => navigate("overview")}
-              >
-                ← Home
-              </button>
+            <section className="clinical-entry" aria-labelledby="clinical-heading">
+              <h1 id="clinical-heading">Clinicals</h1>
+              <EmptyState
+                title="Clinical learning is not available in this prototype"
+                description="This area has no clinical workflow or modules. Clinical environments remain disabled."
+                actions={<Button label="Return to overview" variant="secondary" onClick={() => navigate("overview")} />}
+              />
             </section>
           )}
 
@@ -224,9 +272,11 @@ export default function App() {
             <section className="module-placeholder">
               <span className="module-placeholder-kicker">SURGECTOMY / LEARNING SPACE</span>
               <h1>{page === "surgicals" ? "Surgicals" : page === "mindmap" ? "Med Mind Map" : "Practicals"}</h1>
-              <button className="module-back" onClick={() => navigate("overview")}>
-                ← Back to modules
-              </button>
+              <EmptyState
+                title="No learning modules are available here yet"
+                description="This learning space is a navigation entry only. No content or simulation is provided."
+                actions={<Button label="Back to overview" variant="secondary" onClick={() => navigate("overview")} />}
+              />
             </section>
           )}
 
@@ -275,17 +325,21 @@ export default function App() {
                     <p>{topic.source}</p>
                     <small>Review status: {topic.reviewStatus}. Not yet clinically approved.</small>
                   </div>
-                  <button
-                    className="primary"
-                    disabled={progress.completedTopicIds.includes(topic.id)}
+                  <Button
+                    variant="primary"
+                    isDisabled={progress.completedTopicIds.includes(topic.id)}
+                    label={progress.completedTopicIds.includes(topic.id) ? "Completed" : "Mark topic complete"}
                     onClick={() => {
                       if (can(user, "education.progress.write")) {
-                        setProgress(completeTopic(user, topic.id));
+                        try {
+                          setProgress(completeTopic(user, topic.id));
+                          setNotice("");
+                        } catch {
+                          setNotice("This topic could not be saved. Check browser storage settings and try again.");
+                        }
                       }
                     }}
-                  >
-                    {progress.completedTopicIds.includes(topic.id) ? "Completed ✓" : "Mark topic complete"}
-                  </button>
+                  />
                 </article>
               </div>
             </>
@@ -319,12 +373,12 @@ export default function App() {
                   </fieldset>
                 ))}
                 {!submitted ? (
-                  <button className="primary" disabled={Object.keys(answers).length !== questions.length} onClick={submit}>Submit assessment</button>
+                  <Button variant="primary" isDisabled={Object.keys(answers).length !== questions.length} label="Submit assessment" onClick={submit} />
                 ) : (
                   <div className="result">
                     <strong>Result: {questions.filter((q) => answers[q.id] === q.answer).length} / {questions.length}</strong>
                     <p>Attempt saved in this browser.</p>
-                    <button className="secondary" onClick={() => { setAnswers({}); setSubmitted(false); }}>Try again</button>
+                    <Button variant="secondary" label="Try again" onClick={() => { setAnswers({}); setSubmitted(false); }} />
                   </div>
                 )}
               </div>
@@ -339,13 +393,28 @@ export default function App() {
                 <Stat label="Specified" value="0" detail="Not yet specified" />
                 <Stat label="Clinically approved" value="0" detail="None approved" />
               </div>
+              <div className="registry-search">
+                <TextInput
+                  label="Search specialities"
+                  isLabelHidden
+                  type="search"
+                  value={departmentQuery}
+                  placeholder="Search specialities"
+                  onChange={setDepartmentQuery}
+                  hasClear
+                  width="100%"
+                />
+              </div>
               <div className="registry">
-                {departments.map((department) => (
+                {departments.filter((department) => department.name.toLocaleLowerCase().includes(departmentQuery.trim().toLocaleLowerCase())).map((department) => (
                   <div className="registry-row" key={department.id}>
                     <strong>{department.name}</strong>
                     <span>{department.completion}</span>
                   </div>
                 ))}
+                {departments.filter((department) => department.name.toLocaleLowerCase().includes(departmentQuery.trim().toLocaleLowerCase())).length === 0 && (
+                  <EmptyState title="No specialities match this search" description="Change or clear the search to see the identified registry entries." isCompact />
+                )}
               </div>
             </>
           )}
@@ -365,7 +434,7 @@ export default function App() {
                     <span>{new Date(event.occurredAt).toLocaleString()}</span>
                   </div>
                 ))}
-                {getAuditEvents().length === 0 && <p className="empty">No events recorded yet.</p>}
+                {getAuditEvents().length === 0 && <EmptyState title="No local events recorded yet" description="Opening a topic or saving a formative assessment adds an event in this browser." isCompact />}
               </div>
               <div className="notice">This browser-based audit history is not tamper-proof and is not suitable for regulated clinical records.</div>
             </>
@@ -398,32 +467,32 @@ function StudyBuddy({ page, onNavigate }: { page: Page; onNavigate: (page: Page)
 
   const messages: Record<Page, { title: string; text: string; action: string; target: Page }> = {
     clinicals: {
-      title: "Clinical learning",
-      text: "Your clinical learning space is ready for new modules.",
+      title: "Clinical learning is disabled",
+      text: "This prototype has no clinical workflows or clinical modules.",
       action: "Return home",
       target: "overview"
     },
     surgicals: {
       title: "Surgicals",
-      text: "Explore the surgical learning space.",
+      text: "No surgical learning modules are available in this prototype.",
       action: "Back to modules",
       target: "overview"
     },
     mindmap: {
       title: "Med Mind Map",
-      text: "Explore connected medical concepts.",
+      text: "A concept map has not been added to this learning space.",
       action: "Back to modules",
       target: "overview"
     },
     practicals: {
       title: "Practicals",
-      text: "Explore practical learning and demonstrations.",
+      text: "No practical demonstrations are available in this prototype.",
       action: "Back to modules",
       target: "overview"
     },
-    overview: { title: "Ready for an adventure?", text: "Let's explore the human body! Pick an anatomical region and discover something new.", action: "Explore anatomy", target: "anatomy" },
-    anatomy: { title: "Anatomy explorer!", text: "Study the structures, relations, blood supply and nerves. Then test your memory.", action: "Take a quiz", target: "assessment" },
-    assessment: { title: "Quiz time!", text: "Take your time, review the explanations and learn from every question.", action: "Back to anatomy", target: "anatomy" },
+    overview: { title: "Continue learning", text: "Open the anatomy lab to study the available draft topics.", action: "Open anatomy lab", target: "anatomy" },
+    anatomy: { title: "Review anatomy", text: "Study the available draft material and check its review status before use.", action: "Open formative check", target: "assessment" },
+    assessment: { title: "Formative knowledge check", text: "Review the explanations. This short assessment is for practice and is not validated.", action: "Back to anatomy", target: "anatomy" },
     departments: { title: "Explore specialities", text: "Discover the different medical specialities in the department registry.", action: "Visit anatomy lab", target: "anatomy" },
     governance: { title: "Learn responsibly", text: "Always check content sources and review status. This is an educational tool, not a clinical decision system.", action: "Back to overview", target: "overview" }
   };

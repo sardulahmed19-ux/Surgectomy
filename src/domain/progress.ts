@@ -31,20 +31,38 @@ function write<T>(key: string, value: T): void {
 }
 
 export function getProgress(): LearningProgress {
-  const value = read(PROGRESS_KEY, emptyProgress());
+  const value = read<Partial<LearningProgress>>(PROGRESS_KEY, emptyProgress());
 
   if (
     !Array.isArray(value.completedTopicIds) ||
-    !Array.isArray(value.assessmentAttempts)
+    !value.completedTopicIds.every((id) => typeof id === "string") ||
+    !Array.isArray(value.assessmentAttempts) ||
+    !value.assessmentAttempts.every(isAssessmentAttempt) ||
+    !(value.lastOpenedTopicId === null || typeof value.lastOpenedTopicId === "string") ||
+    typeof value.updatedAt !== "string"
   ) {
     return emptyProgress();
   }
 
-  return value;
+  return value as LearningProgress;
+}
+
+function isAssessmentAttempt(value: unknown): value is AssessmentAttempt {
+  if (!value || typeof value !== "object") return false;
+  const attempt = value as Partial<AssessmentAttempt>;
+  return typeof attempt.id === "string" &&
+    typeof attempt.assessmentId === "string" &&
+    Number.isInteger(attempt.score) &&
+    Number.isInteger(attempt.total) &&
+    typeof attempt.submittedAt === "string" &&
+    attempt.total! > 0 &&
+    attempt.score! >= 0 &&
+    attempt.score! <= attempt.total!;
 }
 
 function audit(user: User, action: string, resourceId: string): void {
-  const events = read<AuditEvent[]>(AUDIT_KEY, []);
+  const stored = read<unknown>(AUDIT_KEY, []);
+  const events = Array.isArray(stored) ? stored.filter(isAuditEvent) : [];
 
   events.push({
     id: crypto.randomUUID(),
@@ -58,7 +76,19 @@ function audit(user: User, action: string, resourceId: string): void {
 }
 
 export function getAuditEvents(): AuditEvent[] {
-  return read<AuditEvent[]>(AUDIT_KEY, []);
+  const events = read<unknown>(AUDIT_KEY, []);
+  if (!Array.isArray(events)) return [];
+  return events.filter(isAuditEvent);
+}
+
+function isAuditEvent(event: unknown): event is AuditEvent {
+  if (!event || typeof event !== "object") return false;
+  const candidate = event as Partial<AuditEvent>;
+  return typeof candidate.id === "string" &&
+    typeof candidate.actorId === "string" &&
+    typeof candidate.action === "string" &&
+    typeof candidate.resourceId === "string" &&
+    typeof candidate.occurredAt === "string";
 }
 
 export function openTopic(user: User, topicId: string): LearningProgress {
@@ -76,15 +106,14 @@ export function completeTopic(
 ): LearningProgress {
   const progress = getProgress();
 
-  if (!progress.completedTopicIds.includes(topicId)) {
-    progress.completedTopicIds.push(topicId);
-  }
+  const newlyCompleted = !progress.completedTopicIds.includes(topicId);
+  if (newlyCompleted) progress.completedTopicIds.push(topicId);
 
   progress.lastOpenedTopicId = topicId;
   progress.updatedAt = new Date().toISOString();
 
   write(PROGRESS_KEY, progress);
-  audit(user, "topic.completed", topicId);
+  if (newlyCompleted) audit(user, "topic.completed", topicId);
   return progress;
 }
 
