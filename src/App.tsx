@@ -13,6 +13,7 @@ import {
   saveAttempt,
 } from "./domain/progress";
 import { can, canEnterEnvironment } from "./domain/permissions";
+import Clinicals from "./Clinicals";
 
 const user: User = {
   id: "local-demo-user",
@@ -284,16 +285,7 @@ export default function App() {
             </section>
           )}
 
-          {page === "clinicals" && (
-            <section className="clinical-entry" aria-labelledby="clinical-heading">
-              <h1 id="clinical-heading">Clinicals</h1>
-              <EmptyState
-                title="Clinical learning is not available in this prototype"
-                description="This area has no clinical workflow or modules. Clinical environments remain disabled."
-                actions={<Button label="Return to overview" variant="secondary" onClick={() => navigate("overview")} />}
-              />
-            </section>
-          )}
+          {page === "clinicals" && <Clinicals /> }
 
           {page === "mindmap" && (
             <section className="mindmap-space" aria-labelledby="mindmap-heading">
