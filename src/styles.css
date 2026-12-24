@@ -2996,3 +2996,116 @@ footer {
   .replica-case-panel,.replica-case-note {border-radius:20px}
   .replica-case-continue {width:100%;font-size:17px;padding:17px 16px}
 }
+
+/* Atrium-referenced, 18-stage single-case clinical simulation */
+.atrium-shell{--a-orange:#f47d2b;--a-peach:#f8dfc5;--a-teal:#13a6ad;--a-ink:#1b2035;--a-muted:#65749b;--a-line:#d8dce7;max-width:1080px;margin:0 auto;padding:22px 22px 120px;color:var(--a-ink);font-family:Figtree,system-ui,sans-serif}
+.atrium-library-hero{padding:34px 28px 26px;text-align:center;background:linear-gradient(180deg,#fff5e8,#fff);border-radius:28px}
+.atrium-library-hero>span,.atrium-kicker,.atrium-top small{color:#9b7048;font-size:11px;font-weight:800;letter-spacing:1.6px}
+.atrium-library-hero h1{margin:14px 0;font-size:clamp(28px,5vw,44px);line-height:1.1}
+.atrium-library-hero p{max-width:650px;margin:0 auto;color:var(--a-muted);line-height:1.6}
+.atrium-case-card{display:block;width:100%;margin:20px 0;padding:28px;border:3px solid #f2c99f;border-radius:28px;background:#fff;text-align:left;color:var(--a-ink);box-shadow:0 8px 24px #33291a0a}
+.atrium-case-card>span{color:var(--a-orange);font-size:11px;font-weight:800;letter-spacing:1.2px}
+.atrium-case-card h2{margin:12px 0;font-size:clamp(23px,4vw,32px)}
+.atrium-case-card p{color:#5d6780;line-height:1.6}
+.atrium-case-card footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:18px;border-top:1px solid #eee6dd;color:#68728a;font-size:13px}
+.atrium-case-card footer b{margin-left:auto;color:var(--a-orange);font-size:16px}
+.atrium-disclaimer{margin:22px auto;color:#7a8294;font-size:11px;line-height:1.55;text-align:center}
+.atrium-top{display:flex;align-items:center;gap:14px;padding:10px 0 18px;border-bottom:1px solid #e9e4dc}
+.atrium-top>button{width:46px;height:46px;border:0;border-radius:15px;background:#fff0e1;color:var(--a-orange);font-size:27px}
+.atrium-top>button:last-child{width:auto;margin-left:auto;padding:0 15px;font-size:13px;font-weight:700}
+.atrium-top div{display:grid;gap:4px;min-width:0}
+.atrium-top strong{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.atrium-progress{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin:18px 0;color:#77819a;font-size:11px;font-weight:800;letter-spacing:.8px}
+.atrium-progress>div{height:7px;overflow:hidden;border-radius:20px;background:#ececf0}
+.atrium-progress i{display:block;height:100%;border-radius:20px;background:var(--a-orange);transition:width .2s}
+.atrium-step-nav{display:flex;gap:7px;overflow-x:auto;padding:8px 0 16px;scrollbar-width:thin}
+.atrium-step-nav button{flex:0 0 32px;width:32px;height:32px;border:1px solid var(--a-line);border-radius:50%;background:#fff;color:#78819a;font-size:11px;font-weight:750}
+.atrium-step-nav button.active{border-color:var(--a-orange);background:var(--a-orange);color:#fff}
+.atrium-step-nav button.done{border-color:#9ad9d8;background:#e1f7f6;color:#087f86}
+.atrium-mentor,.atrium-notice{margin:10px 0 16px;padding:14px 17px;border-radius:16px;background:#e6f8f8;color:#236c70}
+.atrium-mentor strong{font-size:10px;letter-spacing:1.2px}
+.atrium-mentor p{margin:6px 0 0;line-height:1.5;font-size:14px}
+.atrium-notice{background:#fff0e3;color:#9a4f19;line-height:1.5}
+.atrium-stage{min-height:430px;padding:clamp(22px,4vw,42px);border:2px solid var(--a-line);border-radius:34px;background:#fff;box-shadow:0 8px 26px #252d4308}
+.atrium-stage>.atrium-kicker{margin:0 0 16px;color:var(--a-orange)}
+.atrium-stage h1{margin:0 0 18px;font-size:clamp(27px,4.5vw,40px);line-height:1.13;letter-spacing:-.7px}
+.atrium-stage h2{margin:24px 0 12px;font-size:21px}
+.atrium-stage h3{font-size:17px}
+.atrium-stage p,.atrium-stage li{font-size:16px;line-height:1.7;color:#4f5a72}
+.atrium-stage ul,.atrium-stage ol{padding-left:22px}
+.atrium-lead{font-size:19px!important;color:var(--a-ink)!important;line-height:1.65!important}
+.atrium-illustration{display:grid;place-items:center;width:150px;height:150px;margin:26px auto;border-radius:50%;background:#e1f8f7;color:#0a9da5;font-size:80px}
+.atrium-patient{display:flex;align-items:center;gap:18px;padding:20px;border-radius:22px;background:#fff1e4}
+.atrium-patient>span{display:grid;place-items:center;width:78px;height:78px;border-radius:24px;background:#f28a43;color:#fff;font-size:29px;font-weight:800}
+.atrium-patient h2{margin:0 0 4px}
+.atrium-patient p,.atrium-patient small{margin:0;font-size:13px}
+.atrium-stage blockquote{margin:20px 0;padding:22px 24px;border-left:5px solid var(--a-orange);border-radius:0 18px 18px 0;background:#fff3e8;font-size:21px;font-weight:650;line-height:1.5}
+.atrium-callout{margin:20px 0;padding:18px 20px;border:1px solid #b9e8e7;border-radius:18px;background:#eaf9f8}
+.atrium-callout b{color:#078c94}
+.atrium-callout p{margin:7px 0 0}
+.atrium-stage dl{display:grid;grid-template-columns:minmax(130px,.35fr) 1fr;gap:10px 18px;margin:20px 0}
+.atrium-stage dt{color:#77819a;font-weight:650}
+.atrium-stage dd{margin:0;line-height:1.55}
+.atrium-vitals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.atrium-vitals article{display:grid;gap:8px;padding:17px;border-radius:18px;background:#f5f6f9}
+.atrium-vitals small{color:#77819a}
+.atrium-vitals strong{font-size:20px}
+.atrium-differentials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.atrium-differentials article{padding:17px;border:1px solid var(--a-line);border-radius:18px}
+.atrium-differentials p{margin-bottom:0;font-size:14px}
+.atrium-credit{display:flex;align-items:center;gap:12px;margin:20px 0;padding:15px 18px;border-radius:16px;background:#fff0e2;color:#995d2a;font-size:11px;font-weight:800;letter-spacing:.8px}
+.atrium-credit b{font-size:23px;color:var(--a-orange)}
+.atrium-credit span{margin-left:auto;letter-spacing:0;font-size:12px}
+.atrium-options{display:grid;gap:11px;margin:18px 0}
+.atrium-options label{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:start;gap:12px;padding:16px;border:2px solid var(--a-line);border-radius:18px;background:#fff;cursor:pointer}
+.atrium-options label.selected{border-color:var(--a-orange);background:#fff7ef}
+.atrium-options input{width:19px;height:19px;margin-top:3px;accent-color:var(--a-orange)}
+.atrium-options label span{display:grid;gap:5px}
+.atrium-options label strong{font-size:15px;line-height:1.4}
+.atrium-options label small{color:#68738b;font-size:13px;line-height:1.5}
+.atrium-options label em{color:#9a754d;font-size:12px;font-style:normal;font-weight:800}
+.atrium-options.single label{grid-template-columns:22px 1fr}
+.atrium-tray{margin:22px 0;padding:20px;border:3px solid #f4c89d;border-radius:24px;background:#fbe4cd}
+.atrium-tray h3{margin:0 0 12px;color:#e77b35;font-size:15px;letter-spacing:.7px}
+.atrium-tray p{display:flex;justify-content:space-between;gap:12px;margin:8px 0;padding:10px 12px;border-radius:12px;background:#fff;color:#30384d;font-size:13px}
+.atrium-tray button{border:0;background:transparent;color:var(--a-orange);font-weight:750}
+.atrium-result{margin:14px 0;padding:18px;border:1px solid var(--a-line);border-radius:18px;background:#fafbfc}
+.atrium-result h3{margin:0 0 8px}
+.atrium-result p{margin:0}
+.atrium-result small{display:block;margin-top:10px;color:#008c94;font-weight:750}
+.atrium-empty{padding:24px;border:2px dashed #efc69e;border-radius:18px;text-align:center}
+.atrium-secondary,.atrium-primary{min-height:48px;padding:12px 20px;border:2px solid var(--a-orange);border-radius:16px;background:#fff;color:var(--a-orange);font-weight:750}
+.atrium-primary{background:var(--a-orange);color:#fff}
+.atrium-primary:disabled,.atrium-secondary:disabled{opacity:.45;cursor:not-allowed}
+.atrium-feedback{margin:18px 0;padding:18px;border-radius:18px;background:#fff1e5}
+.atrium-feedback.good,.good{background:#e4f8f5;color:#087e78}
+.atrium-feedback.caution,.caution{background:#fff0e3;color:#96551e}
+.atrium-feedback p,.good p,.caution p{margin:6px 0 0}
+.atrium-diagnosis-result{padding:26px;border-radius:22px;background:#e4f8f7;text-align:center}
+.atrium-diagnosis-result span,.atrium-outcome>span{font-size:11px;font-weight:800;letter-spacing:1.4px;color:#0b929a}
+.atrium-diagnosis-result h2{color:var(--a-orange);font-size:clamp(24px,4vw,36px)}
+.atrium-evaluation{padding:20px;border:2px solid var(--a-line);border-radius:22px}
+.atrium-evaluation h2{margin:0 0 20px}
+.atrium-evaluation h3{color:#098e89}
+.atrium-evaluation h3.warn{color:#bd6924}
+.atrium-outcome{text-align:center;padding:24px 8px}
+.atrium-outcome strong{display:block;margin:15px 0 0;color:var(--a-orange);font-size:clamp(70px,14vw,110px);line-height:1}
+.atrium-outcome>small{font-size:11px;font-weight:800;letter-spacing:1.4px;color:#74809b}
+.atrium-outcome h1{margin-top:26px}
+.atrium-outcome-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.atrium-outcome-stats span{padding:10px 13px;border-radius:30px;background:#f3f4f7;color:#59647c;font-size:12px;font-weight:700}
+.atrium-tabs{display:flex;justify-content:space-around;border-bottom:2px solid var(--a-line);margin:20px 0 28px}
+.atrium-tabs button{padding:14px 18px;border:0;border-bottom:4px solid transparent;background:none;color:var(--a-muted);font-size:17px;font-weight:750}
+.atrium-tabs button.active{border-color:var(--a-orange);color:var(--a-orange)}
+.atrium-accordions{display:grid;gap:12px}
+.atrium-accordions article{overflow:hidden;border:2px solid var(--a-line);border-radius:18px;background:#fff}
+.atrium-accordions article>button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:17px;border:0;background:#f7f8fa;text-align:left;color:#465271;font-size:15px;font-weight:800}
+.atrium-accordions article>button b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#182039;color:white}
+.atrium-accordions article>p{margin:0;padding:18px;line-height:1.7}
+.atrium-mcq{margin:18px 0;padding:18px;border:1px solid var(--a-line);border-radius:18px}
+.atrium-mcq legend{padding:0 5px;font-weight:750;line-height:1.5}
+.atrium-mcq label{display:flex;gap:10px;margin:12px 0;align-items:flex-start;font-size:14px;line-height:1.5}
+.atrium-mcq input{accent-color:var(--a-orange);margin-top:4px}
+.atrium-footer{position:sticky;bottom:0;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px -22px 0;padding:15px 22px calc(15px + env(safe-area-inset-bottom));border-top:1px solid #e9e5de;background:#ffffffed;backdrop-filter:blur(12px)}
+.atrium-footer>span{color:#77819a;font-size:12px;font-weight:750}
+@media(max-width:640px){.atrium-shell{padding:12px 12px 100px}.atrium-stage{padding:20px 16px;border-radius:25px;min-height:390px}.atrium-top strong{font-size:13px}.atrium-step-nav{margin-inline:-4px}.atrium-vitals{grid-template-columns:repeat(2,minmax(0,1fr))}.atrium-differentials{grid-template-columns:1fr}.atrium-stage dl{grid-template-columns:1fr;gap:4px}.atrium-stage dd{margin-bottom:8px}.atrium-options label{grid-template-columns:20px minmax(0,1fr);padding:13px;gap:9px}.atrium-options label em{grid-column:2}.atrium-credit{flex-wrap:wrap}.atrium-credit span{width:100%;margin-left:0}.atrium-footer{margin-inline:-12px;padding-inline:12px}.atrium-footer button{flex:1;min-width:0;padding:12px 8px;font-size:14px}.atrium-patient{align-items:flex-start}.atrium-patient>span{width:60px;height:60px;flex:none}.atrium-case-card{padding:20px}.atrium-library-hero{padding:25px 16px}}
