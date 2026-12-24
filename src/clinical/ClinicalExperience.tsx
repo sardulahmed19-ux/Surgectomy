@@ -56,7 +56,6 @@ export default function ClinicalExperience({onBack}:{onBack:()=>void}) {
   const [expanded,setExpanded]=useState<number[]>([0,1]);
   const [notice,setNotice]=useState("");
   const [caseOpened,setCaseOpened]=useState(false);
-  const [completed,setCompleted]=useState(false);
   const testScore=useMemo(()=>tests.filter(x=>["cbc","esr","biopsy"].includes(x)).length,[tests]);
   const correctDiagnosis=diagnosis==="hodgkin";
   const hasBiopsy=tests.includes("biopsy");
@@ -71,11 +70,11 @@ export default function ClinicalExperience({onBack}:{onBack:()=>void}) {
   const goTo=(n:number)=>{if(n<=stage){setStage(n);setNotice("");}};
   const canContinue=()=>{
     if(stage===7&&!tests.length){setNotice("Select at least one investigation before continuing.");return false;}
-    if(stage===9&&!diagnosis){setNotice("Select a working diagnosis first.");return false;}
+    if(stage===9&&(!diagnosis||!diagnosisChecked)){setNotice("Select a working diagnosis and check it before continuing.");return false;}
     if(stage===12&&!plan.length){setNotice("Add at least one action to your treatment tray.");return false;}
     return true;
   };
-  const finish=()=>{if(!hasBiopsy){setNotice("A tissue diagnosis has not been selected. The case cannot be marked confirmed.");setStage(7);return;}if(!correctDiagnosis){setNotice("Your selected diagnosis does not match the case evidence. Revisit the diagnosis stage.");setStage(9);return;}if(planGroups.unsafe.length){setNotice("Your plan contains unsafe or unsupported actions. Revise it before completing.");setStage(12);return;}if(!planGroups.appropriate.includes("refer")||!planGroups.appropriate.includes("stage")){setNotice("Your plan must include specialist referral and staging before it can be completed.");setStage(12);return;}setCompleted(true);setStage(14);setNotice("");};
+  const finish=()=>{if(!hasBiopsy){setNotice("A tissue diagnosis has not been selected. The case cannot be marked confirmed.");setStage(7);return;}if(!diagnosisChecked||!correctDiagnosis){setNotice("Your selected diagnosis does not match the case evidence. Revisit the diagnosis stage.");setStage(9);return;}if(planGroups.unsafe.length){setNotice("Your plan contains unsafe or unsupported actions. Revise it before completing.");setStage(12);return;}if(!planGroups.appropriate.includes("refer")||!planGroups.appropriate.includes("stage")){setNotice("Your plan must include specialist referral and staging before it can be completed.");setStage(12);return;}setStage(14);setNotice("");};
   const renderOptions=(items:Choice[],selected:string[],setter:(v:string[])=>void)=> <div className="atrium-options">{items.map(item=><label className={selected.includes(item.id)?"selected":""} key={item.id}><input type="checkbox" checked={selected.includes(item.id)} onChange={()=>toggle(selected,setter,item.id)}/><span><strong>{item.title}</strong><small>{item.detail}</small></span><em>{item.cost} cr</em></label>)}</div>;
   if(!caseOpened)return <section className="atrium-shell"><header className="atrium-library-hero"><span>CLINICAL CASE LIBRARY</span><h1>Choose your clinical challenge</h1><p>One complete, interactive teaching case. Your choices determine the investigation results, feedback and outcome.</p></header><button className="atrium-case-card" onClick={()=>setCaseOpened(true)}><span>HAEMATOLOGY · INTERMEDIATE</span><h2>Fever and persistent lymphadenopathy</h2><p>A 24-year-old adult presents with intermittent fever, fatigue, weight loss and a painless cervical swelling.</p><footer><span>18 stages</span><span>25–35 min</span><b>Start case →</b></footer></button><p className="atrium-disclaimer">Synthetic educational scenario. Not a real patient record or a validated clinical decision-support tool.</p></section>;
   return <section className="atrium-shell">
