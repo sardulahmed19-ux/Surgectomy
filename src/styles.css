@@ -2622,3 +2622,34 @@ footer {
  .clinical-workspace .clinical-investigation-list > *,.clinical-workspace .clinical-diagnoses label {transition:border-color .18s ease,background .18s ease,transform .18s ease}
  .clinical-workspace .clinical-investigation-list > *:hover,.clinical-workspace .clinical-diagnoses label:hover {transform:translateY(-2px);border-color:#f2a35e}
 }
+
+
+/* Clinical case treatment tray and post-case learning review */
+.clinical-workspace .clinical-treatment-group {display:grid;gap:12px}
+.clinical-workspace .clinical-treatment-group h3 {margin:8px 0 2px;color:var(--atrium-orange)}
+.clinical-workspace .clinical-treatment-group label {
+ display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:12px;
+ padding:16px;border:2px solid var(--atrium-line);border-radius:18px;background:#fff;
+ line-height:1.5;font-weight:650
+}
+.clinical-workspace .clinical-treatment-group label:has(input:checked) {border-color:var(--atrium-orange);background:#fff7ed}
+.clinical-workspace .clinical-treatment-group label input {width:20px;height:20px;accent-color:var(--atrium-orange)}
+.clinical-workspace .clinical-treatment-group label button {white-space:nowrap}
+.clinical-workspace .clinical-result-hero {text-align:center;padding:26px 12px 32px;background:linear-gradient(180deg,#d8f8fa 0%,#fff 100%);border-radius:24px}
+.clinical-workspace .clinical-result-hero h2 {font-size:clamp(1.8rem,5vw,2.5rem)}
+.clinical-workspace .clinical-result-hero h3 {color:var(--atrium-orange);font-size:clamp(1.5rem,4vw,2.2rem);margin:16px 0 4px}
+.clinical-workspace .clinical-award {display:inline-block;margin-top:12px;padding:10px 16px;border-radius:999px;background:#d8f8fa;color:#008f9c}
+.clinical-workspace .clinical-review-panel {padding:clamp(16px,3vw,28px);border:2px solid var(--atrium-line);border-radius:24px;background:#fff}
+.clinical-workspace .clinical-review-panel > h2 {text-align:center}
+.clinical-workspace .clinical-review-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px 0;border-bottom:1px solid var(--atrium-line)}
+.clinical-workspace .clinical-review-tabs button {min-width:0;padding-inline:6px}
+.clinical-workspace .clinical-review-content {padding-top:20px}
+.clinical-workspace .clinical-review-content h3 {margin:22px 0 10px;color:#009eaa}
+.clinical-workspace .clinical-review-content details,.clinical-workspace .clinical-review-panel details {margin:12px 0;padding:16px;border:1px solid var(--atrium-line);border-radius:15px;background:#fbfcfe}
+.clinical-workspace .clinical-review-content summary,.clinical-workspace .clinical-review-panel summary {cursor:pointer;font-weight:750;color:var(--atrium-ink)}
+.clinical-workspace .clinical-review-content details p,.clinical-workspace .clinical-review-panel details p {line-height:1.65}
+@media(max-width:520px) {
+ .clinical-workspace .clinical-treatment-group label {grid-template-columns:20px minmax(0,1fr);gap:8px}
+ .clinical-workspace .clinical-treatment-group label button {grid-column:2;justify-self:start}
+ .clinical-workspace .clinical-review-tabs button {font-size:.82rem}
+}
