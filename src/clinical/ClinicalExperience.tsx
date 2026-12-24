@@ -67,11 +67,15 @@ export default function ClinicalExperience({ onBack }: { onBack: () => void }) {
   const [tray, setTray] = useState<string[]>([]);
   const [screen, setScreen] = useState<"library" | "case" | "treatments" | "success" | "review">("library");
   const [expanded, setExpanded] = useState<string[]>(["insights", "reasoning"]);
-  const [tab, setTab] = useState("Tests");
   const [showAll, setShowAll] = useState(false);
   const [sound, setSound] = useState(true);
   const toggle = (name: string) => setTray(current => current.includes(name) ? current.filter(x => x !== name) : [...current, name]);
   const groups = [...new Set(treatments.map(x => x.group))];
+  const planFeedback = {
+    appropriate: tray.filter(x => ["ABVD chemotherapy regimen", "Lymph node excision biopsy", "Nutritional support"].includes(x)),
+    conditional: tray.filter(x => x === "Radiotherapy (select cases)"),
+    notIndicated: tray.filter(x => !["ABVD chemotherapy regimen", "Lymph node excision biopsy", "Nutritional support", "Radiotherapy (select cases)"].includes(x))
+  };
 
   if (screen === "library") return <main className="replica replica-library">
     <header className="replica-library-heading">
@@ -125,21 +129,23 @@ export default function ClinicalExperience({ onBack }: { onBack: () => void }) {
     <p className="replica-case-disclaimer">Synthetic educational case. Findings are illustrative and are not a real patient record or a clinical decision-support recommendation.</p>
   </main>;
 
-  if (screen === "success") return <main className="replica replica-success">
-    <div className="replica-sky"><span className="replica-cloud cloud-one"/><span className="replica-cloud cloud-two"/></div>
-    <div className="replica-earned">XP earned</div><div className="replica-score">60</div>
-    <div className="replica-burst"><span>ϟ</span></div>
-    <h1>You nailed the diagnosis</h1>
-    <p className="replica-subtitle">That's the hardest part of clinical reasoning —<br/> great job identifying the root cause.</p>
-    <div className="replica-patient"><span>✚</span><span>✚</span><i/></div>
-    <h2>Hodgkin Lymphoma</h2>
-    <h3>Fever, Lymphadenopathy, Splenomegaly</h3>
-    <section className="replica-case-review">
-      <header>▣ CASE REVIEW</header>
-      <nav>{["Tests", "Diagnosis", "Treatment"].map(x => <button className={tab === x ? "active" : ""} onClick={() => setTab(x)} key={x}>{x}</button>)}</nav>
-      {tab === "Tests" ? <div className="replica-review-tab"><h4>✓ Efficient Test Choices</h4><p>• ESR &amp; CRP (Supportive)</p><p>• Lymph node biopsy</p><p>• Serum ferritin (Supportive)</p><hr/><h4 className="brown">● Efficient Test Choices</h4><p>• CBC with differential</p></div> : tab === "Diagnosis" ? <div className="replica-review-tab"><h4>✓ Correct Diagnosis</h4><p>Classical Hodgkin lymphoma with secondary anemia of chronic disease.</p><p>• Painless cervical lymphadenopathy</p><p>• Splenomegaly and constitutional symptoms</p></div> : <div className="replica-review-tab"><h4>✓ Treatment Overview</h4><p>Specialist-led staging and protocol-based treatment planning.</p><p>• Histological confirmation</p><p>• Oncology referral</p></div>}
+  if (screen === "success") return <main className="replica replica-success replica-plan-result">
+    <div className="replica-earned">TREATMENT PLAN REVIEW</div>
+    <h1>{tray.length === 0 ? "No plan submitted" : planFeedback.notIndicated.length ? "Review your selections" : "Plan submitted for review"}</h1>
+    <p className="replica-subtitle">{tray.length === 0 ? "You did not add any items to the tray. Go back, select your proposed actions and evaluate them." : "Feedback below is based on the exact items you placed in the tray."}</p>
+    <section className="replica-case-review replica-plan-feedback">
+      <header>YOUR SELECTED ITEMS ({tray.length})</header>
+      {tray.length === 0 ? <p className="replica-plan-empty">No selections were made.</p> : <>
+        {planFeedback.appropriate.length > 0 && <div className="replica-plan-group"><h4>✓ Appropriate in the stated context</h4>{planFeedback.appropriate.map(item => <p key={item}>• {item}{item === "ABVD chemotherapy regimen" ? " — a recognised option only after confirmed histology, staging and specialist protocol selection." : item === "Lymph node excision biopsy" ? " — a diagnostic step to establish tissue diagnosis, not a treatment." : " — supportive care, not definitive lymphoma treatment."}</p>)}</div>}
+        {planFeedback.conditional.length > 0 && <div className="replica-plan-group conditional"><h4>◇ Conditional / specialist decision</h4>{planFeedback.conditional.map(item => <p key={item}>• {item} — not routine for every patient; depends on stage, response and multidisciplinary planning.</p>)}</div>}
+        {planFeedback.notIndicated.length > 0 && <div className="replica-plan-group caution"><h4>! Not supported by the information provided</h4>{planFeedback.notIndicated.map(item => <p key={item}>• {item}{item.startsWith("Prednisone") ? " — avoid empiric corticosteroids before diagnostic biopsy when clinically safe." : item === "Broad-spectrum antibiotics" ? " — no bacterial infection is established in this case." : " — no indication is established by the case information."}</p>)}</div>}
+      </>}
+      <p className="replica-plan-disclaimer">Educational feedback for this synthetic case only. Actual treatment requires confirmed pathology, staging, patient-specific assessment and specialist oversight.</p>
     </section>
-    <button className="replica-primary replica-success-continue" onClick={() => setScreen("review")}>Continue <span>→</span></button>
+    <div className="replica-plan-actions">
+      <button className="replica-primary" onClick={() => setScreen("treatments")}>Revise selections <span>↺</span></button>
+      <button className="replica-primary" onClick={() => setScreen("review")}>Continue to case review <span>→</span></button>
+    </div>
   </main>;
 
   if (screen === "review") return <main className="replica replica-review-page">
@@ -175,6 +181,6 @@ export default function ClinicalExperience({ onBack }: { onBack: () => void }) {
       </section>)}
     </div>
     <button className="replica-scroll-down" onClick={() => window.scrollBy({top: window.innerHeight * .78, behavior: "smooth"})} aria-label="Scroll down">⌄</button>
-    <footer className="replica-tools"><button aria-label="History">◴</button><button aria-label="Treatment checklist">☷</button><button className="replica-primary" onClick={() => setScreen("success")}>Continue <span>→</span></button></footer>
+    <footer className="replica-tools"><button aria-label="History">◴</button><button aria-label="Treatment checklist">☷</button><button className="replica-primary" onClick={() => setScreen("success")}>Evaluate selected plan <span>→</span></button></footer>
   </main>;
 }
