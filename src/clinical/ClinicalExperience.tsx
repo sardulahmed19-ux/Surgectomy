@@ -65,13 +65,65 @@ const reviewSections = [
 
 export default function ClinicalExperience({ onBack }: { onBack: () => void }) {
   const [tray, setTray] = useState<string[]>([]);
-  const [screen, setScreen] = useState<"treatments" | "success" | "review">("treatments");
+  const [screen, setScreen] = useState<"library" | "case" | "treatments" | "success" | "review">("library");
   const [expanded, setExpanded] = useState<string[]>(["insights", "reasoning"]);
   const [tab, setTab] = useState("Tests");
   const [showAll, setShowAll] = useState(false);
   const [sound, setSound] = useState(true);
   const toggle = (name: string) => setTray(current => current.includes(name) ? current.filter(x => x !== name) : [...current, name]);
   const groups = [...new Set(treatments.map(x => x.group))];
+
+  if (screen === "library") return <main className="replica replica-library">
+    <header className="replica-library-heading">
+      <span className="replica-earned">CLINICAL CASE LIBRARY</span>
+      <h1>Choose a case</h1>
+      <p>Open a patient case and work through the clinical problem before planning management.</p>
+    </header>
+    <button className="replica-case-card" onClick={() => setScreen("case")}>
+      <span className="replica-case-label">CASE 001 · HAEMATOLOGY</span>
+      <strong>Fever and persistent lymphadenopathy</strong>
+      <span className="replica-case-summary">A young adult presents with fever, fatigue, weight loss and painless cervical lymphadenopathy.</span>
+      <span className="replica-case-meta"><span>Intermediate</span><span>History · Examination · Management</span></span>
+      <span className="replica-case-open">Open case <b>→</b></span>
+    </button>
+  </main>;
+
+  if (screen === "case") return <main className="replica replica-case-page">
+    <button className="replica-case-back" onClick={() => setScreen("library")}>← Back to cases</button>
+    <header className="replica-case-intro">
+      <span className="replica-earned">CASE 001 · HAEMATOLOGY</span>
+      <h1>Fever and persistent lymphadenopathy</h1>
+      <p>Meet the patient. Review the information available and decide what to investigate next.</p>
+    </header>
+    <section className="replica-case-panel">
+      <span className="replica-case-label">PRESENTING COMPLAINT</span>
+      <h2>“I have had a fever and a lump in my neck.”</h2>
+      <p>A 24-year-old adult presents with a 6-week history of intermittent fever, progressive fatigue, unintentional weight loss and a painless swelling on the left side of the neck.</p>
+    </section>
+    <section className="replica-case-panel">
+      <h2>History</h2>
+      <ul>
+        <li>Intermittent fever, predominantly in the evenings.</li>
+        <li>Unintentional weight loss and reduced appetite.</li>
+        <li>Painless, progressively enlarging cervical lump.</li>
+        <li>No recent dental infection or obvious local skin infection.</li>
+      </ul>
+    </section>
+    <section className="replica-case-panel">
+      <h2>Examination</h2>
+      <ul>
+        <li>Enlarged, firm, non-tender left cervical lymph node.</li>
+        <li>Splenomegaly on abdominal examination.</li>
+        <li>No acute cardiorespiratory instability in this teaching scenario.</li>
+      </ul>
+    </section>
+    <section className="replica-case-note">
+      <strong>Your task</strong>
+      <p>Build a differential diagnosis, select appropriate investigations and establish a tissue diagnosis before considering treatment.</p>
+    </section>
+    <button className="replica-primary replica-case-continue" onClick={() => setScreen("treatments")}>Continue to case decisions <span>→</span></button>
+    <p className="replica-case-disclaimer">Synthetic educational case. Findings are illustrative and are not a real patient record or a clinical decision-support recommendation.</p>
+  </main>;
 
   if (screen === "success") return <main className="replica replica-success">
     <div className="replica-sky"><span className="replica-cloud cloud-one"/><span className="replica-cloud cloud-two"/></div>
