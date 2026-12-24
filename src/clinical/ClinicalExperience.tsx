@@ -112,7 +112,7 @@ export default function ClinicalExperience({ onBack }: { onBack: () => void }) {
     </header>
     <section className="replica-tray">
       <h2>ADD TO TRAY HERE</h2>
-      {tray.length ? <div className="replica-tray-items">{tray.map(x => <button key={x} onClick={() => toggle(x)}>{x} <b>×</b></button>)}</div> : <button className="replica-tray-empty" onClick={() => setShowAll(x => !x)} aria-label="Show tray"><span>＋</span></button>}
+      {tray.length ? <div className="replica-tray-items">{tray.map(x => <button key={x} onClick={() => toggle(x)}>{x} <b>×</b></button>)}</div> : <button className="replica-tray-empty" onClick={() => setShowAll(x => !x)} aria-label="Show tray" aria-expanded={showAll}><span>＋</span></button>}
     </section>
     <div className="replica-treatment-list">
       {groups.map(group => <section className="replica-treatment-group" key={group}>
