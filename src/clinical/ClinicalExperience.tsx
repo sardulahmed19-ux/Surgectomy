@@ -68,7 +68,6 @@ export default function ClinicalExperience({onBack}:{onBack:()=>void}) {
   const toggle=(list:string[],set:(v:string[])=>void,id:string)=>set(list.includes(id)?list.filter(x=>x!==id):[...list,id]);
   const next=()=>{setNotice("");setStage(x=>Math.min(17,x+1));};
   const back=()=>{setNotice("");setStage(x=>Math.max(0,x-1));};
-  const goTo=(n:number)=>{if(n<=stage){setStage(n);setNotice("");}};
   const canContinue=()=>{
     if(stage===7&&!tests.length){setNotice("Select at least one investigation before continuing.");return false;}
     if(stage===9&&(!diagnosis||!diagnosisChecked)){setNotice("Select a working diagnosis and check it before continuing.");return false;}
