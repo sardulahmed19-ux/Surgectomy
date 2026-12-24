@@ -67,7 +67,6 @@ export default function ClinicalExperience({ onBack }: { onBack: () => void }) {
   const [tray, setTray] = useState<string[]>([]);
   const [screen, setScreen] = useState<"library" | "case" | "treatments" | "success" | "review">("library");
   const [expanded, setExpanded] = useState<string[]>(["insights", "reasoning"]);
-  const [tab, setTab] = useState("Tests");
   const [showAll, setShowAll] = useState(false);
   const [sound, setSound] = useState(true);
   const toggle = (name: string) => setTray(current => current.includes(name) ? current.filter(x => x !== name) : [...current, name]);
