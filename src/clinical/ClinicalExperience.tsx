@@ -1,186 +1,110 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
-type Treatment = { name: string; group: string };
-const treatments: Treatment[] = [
-  { group: "Medications", name: "Broad-spectrum antibiotics" },
-  { group: "Medications", name: "Prednisone (as part of lymphoma protocol)" },
-  { group: "Medications", name: "Methotrexate" },
-  { group: "Medications", name: "Folic acid supplementation" },
-  { group: "Medications", name: "Antiretroviral therapy" },
-  { group: "Medications", name: "ABVD chemotherapy regimen" },
-  { group: "Medications", name: "Iron supplementation" },
-  { group: "Medications", name: "NSAIDs for fever" },
-  { group: "Medications", name: "Erythropoietin stimulating agents" },
-  { group: "Medications", name: "Hydroxychloroquine" },
-  { group: "Medications", name: "Levothyroxine" },
-  { group: "Lifestyle & Preventive Medicine", name: "Nutritional support" },
-  { group: "Lifestyle & Preventive Medicine", name: "Smoking cessation counseling" },
-  { group: "Procedural & Surgical", name: "Lymph node excision biopsy" },
-  { group: "Interventional Radiology", name: "Radiotherapy (select cases)" }
+type Choice = { id: string; title: string; detail: string; cost: number };
+const investigations: Choice[] = [
+  { id:"cbc", title:"CBC with differential", detail:"Baseline blood counts; may show anaemia, leukocytosis or eosinophilia. Non-specific.", cost:1 },
+  { id:"esr", title:"ESR and CRP", detail:"Inflammatory markers may be elevated but cannot diagnose lymphoma.", cost:1 },
+  { id:"biopsy", title:"Excisional lymph-node biopsy", detail:"Preserves nodal architecture for histology and immunophenotyping; key diagnostic test.", cost:4 },
+  { id:"ferritin", title:"Serum ferritin", detail:"May support assessment of inflammation or iron status; not diagnostic.", cost:1 },
+  { id:"pet", title:"FDG PET-CT", detail:"Staging and response assessment after histological confirmation, not a substitute for biopsy.", cost:5 },
+  { id:"cultures", title:"Blood cultures", detail:"Useful when the clinical picture suggests bacteraemia; not routine solely for chronic lymphadenopathy.", cost:2 },
+  { id:"tb", title:"TB testing", detail:"Consider according to exposure, epidemiology and clinical findings.", cost:2 }
 ];
-
-const reviewSections = [
-  { id: "insights", title: "Core Clinical Insights", tone: "teal", icon: "❯", body: [
-    ["Correct Diagnosis", "Classical Hodgkin lymphoma with secondary anemia of chronic disease."],
-    ["Key Clues", "Painless cervical lymphadenopathy with splenomegaly, elevated ESR/CRP and ferritin, and negative infectious/autoimmune workup in a young adult favor lymphoma."],
-    ["Essential Tests", "Excisional lymph node biopsy demonstrating Reed–Sternberg cells; CBC/CMP; baseline staging imaging (PET-CT or CXR) plus echocardiogram and PFTs before ABVD."],
-    ["Immediate Management", "Oncology referral for staging, then initiate ABVD with supportive care (tumor lysis risk labs/monitoring, vaccinations as indicated, fertility counseling, and nutrition)."],
-    ["Pitfalls to Avoid", "Starting steroids or empiric antibiotics before biopsy, which can obscure histology and delay definitive diagnosis and treatment."]
-  ]},
-  { id: "reasoning", title: "How We Landed on the Diagnosis", tone: "orange", icon: "ⓘ", body: [
-    ["", "Persistent fever, fatigue, and weight loss in a young adult raised suspicion for chronic infection, malignancy, or autoimmune disease."],
-    ["", "Physical exam showed non-tender cervical lymphadenopathy and splenomegaly—classic for lymphoproliferative disorders."],
-    ["", "CBC revealed mild normocytic anemia, leukocytosis, and thrombocytosis, all consistent with chronic inflammation or malignancy."],
-    ["", "Inflammatory markers (ESR, CRP) were elevated, supporting a systemic process."],
-    ["", "Abdominal ultrasound confirmed splenomegaly without focal liver lesions or additional lymphadenopathy, narrowing the differential."],
-    ["", "Lymph node biopsy identified Reed-Sternberg cells, which are pathognomonic for Hodgkin lymphoma."]
-  ]},
-  { id: "alternatives", title: "Why Other Diagnoses Didn't Fit", tone: "teal", icon: "☷", body: [
-    ["", "Infectious mononucleosis, tuberculosis and other chronic infections were less consistent with the full clinical picture and tissue diagnosis."],
-    ["", "Autoimmune disease did not explain the biopsy findings."],
-    ["", "Non-Hodgkin lymphoma remains a differential until histopathology and immunophenotyping establish the subtype."]
-  ]},
-  { id: "tests", title: "Test Selection Rationale", tone: "orange", icon: "⚒", body: [
-    ["", "Excisional lymph node biopsy preserves nodal architecture and is preferred when lymphoma is suspected."],
-    ["", "CBC, metabolic profile, ESR and CRP establish baseline status and support assessment; none independently diagnoses lymphoma."],
-    ["", "PET-CT is used for staging and response assessment according to the oncology pathway."]
-  ]},
-  { id: "priorities", title: "Treatment Priorities & Sequencing", tone: "teal", icon: "✚", body: [
-    ["", "Confirm histology before starting lymphoma-directed treatment whenever clinically safe."],
-    ["", "Refer to hematology/oncology for staging, risk assessment and protocol selection."],
-    ["", "ABVD is a recognised regimen for classical Hodgkin lymphoma; selection and dose scheduling depend on stage, risk, current guidance and specialist assessment."],
-    ["", "Assess cardiac function and pulmonary status before relevant agents; discuss fertility preservation and supportive care."]
-  ]},
-  { id: "traps", title: "Clinical Traps to Avoid", tone: "orange", icon: "⚠", body: [
-    ["", "Avoid empiric corticosteroids before diagnostic biopsy when possible because they may alter lymphoma histology."],
-    ["", "Do not treat a suspected lymphoma based on inflammatory markers alone; obtain tissue diagnosis."],
-    ["", "Do not assume every listed medication is indicated. Select treatment only after confirming diagnosis, stage, comorbidities and contraindications."]
-  ]},
-  { id: "learning", title: "Learning Points", tone: "teal", icon: "◉", body: [
-    ["", "Painless, persistent lymphadenopathy with constitutional symptoms warrants structured evaluation and tissue diagnosis."],
-    ["", "Reed–Sternberg cells in the appropriate histological and immunophenotypic context support classical Hodgkin lymphoma."],
-    ["", "Staging and baseline organ-function assessment guide treatment planning."]
-  ]}
+const treatments: Choice[] = [
+  { id:"refer", title:"Refer to haematology / oncology", detail:"Arrange specialist review after suspected or confirmed lymphoma.", cost:1 },
+  { id:"stage", title:"Complete staging after tissue diagnosis", detail:"Use specialist-directed staging, commonly FDG PET-CT for classical Hodgkin lymphoma.", cost:2 },
+  { id:"baseline", title:"Baseline organ-function assessment", detail:"Assess cardiac and pulmonary function before regimens containing potentially cardiotoxic or pulmonary-toxic agents.", cost:2 },
+  { id:"fertility", title:"Discuss fertility preservation and shared decisions", detail:"Address fertility, treatment goals, risks and patient preferences before systemic therapy.", cost:1 },
+  { id:"protocol", title:"Select protocol-based systemic therapy with MDT", detail:"Regimen and intensity depend on subtype, stage, risk, fitness and current specialist guidance.", cost:3 },
+  { id:"nutrition", title:"Supportive care and nutrition review", detail:"Assess symptoms, nutrition, infection risk, psychosocial needs and supportive care.", cost:1 },
+  { id:"antibiotics", title:"Start broad-spectrum antibiotics without infection evidence", detail:"No bacterial infection is established in this case.", cost:1 },
+  { id:"steroids", title:"Start empiric corticosteroids before biopsy", detail:"Can obscure lymphoma histology; avoid before diagnostic tissue sampling when clinically safe.", cost:1 },
+  { id:"abvd-now", title:"Start ABVD before staging or specialist review", detail:"Do not start a chemotherapy regimen before histological confirmation, staging and specialist planning.", cost:1 }
 ];
+const diagnoses = [
+  {id:"hodgkin",title:"Classical Hodgkin lymphoma",why:"Painless persistent lymphadenopathy, constitutional symptoms and compatible histology."},
+  {id:"tb",title:"Tuberculous lymphadenitis",why:"Can cause chronic lymphadenopathy and constitutional symptoms; tissue and microbiology are needed."},
+  {id:"mono",title:"Infectious mononucleosis",why:"Can cause fever and lymphadenopathy, but the prolonged course and tissue findings need explanation."},
+  {id:"nhl",title:"Non-Hodgkin lymphoma",why:"Remains an important differential until histology and immunophenotyping classify the disease."}
+];
+const review = [
+  ["Core Clinical Insights","Persistent, painless lymphadenopathy with constitutional symptoms warrants a structured assessment and tissue diagnosis. Inflammatory markers are supportive, not diagnostic."],
+  ["How We Landed on the Diagnosis","The pattern raises concern for a lymphoproliferative disorder. Excisional biopsy demonstrates diagnostic morphology and immunophenotype compatible with classical Hodgkin lymphoma in this synthetic case."],
+  ["Why Other Diagnoses Didn't Fit","Infection and other lymphomas remain differentials until tissue, immunophenotyping and relevant microbiology are interpreted together. A symptom pattern alone is not enough."],
+  ["Test Selection Rationale","CBC and inflammatory markers provide baseline and supportive information. Excisional biopsy establishes the diagnosis. PET-CT is used for staging after histological confirmation."],
+  ["Treatment Priorities & Sequencing","Specialist referral, histological confirmation, staging, baseline organ-function assessment, fertility discussion and protocol selection precede systemic treatment."],
+  ["Clinical Traps to Avoid","Do not treat inflammatory markers as diagnostic. Avoid empiric steroids before biopsy when safe. Do not start chemotherapy before confirmation and staging."],
+  ["Learning Points","Lymph-node architecture matters in lymphoma diagnosis. Classical Hodgkin lymphoma is characterised by appropriate morphology and immunophenotype, including Hodgkin/Reed–Sternberg cells in the right context."]
+];
+const questions = [
+  {q:"Which investigation is most important to establish a tissue diagnosis of suspected lymphoma?",o:["Serum ferritin","Excisional lymph-node biopsy","ESR","Chest radiograph"],a:1,e:"Excisional biopsy preserves nodal architecture and enables histology and immunophenotyping."},
+  {q:"What is the role of FDG PET-CT in classical Hodgkin lymphoma?",o:["Replace biopsy","Screen every patient before tissue diagnosis","Stage disease and assess response after diagnosis","Confirm anaemia"],a:2,e:"PET-CT is used in specialist-directed staging and response assessment after histological confirmation."},
+  {q:"Why should empiric corticosteroids generally be avoided before biopsy when clinically safe?",o:["They always cause sepsis","They can alter lymphoma histology and compromise diagnosis","They invalidate CBC results","They prevent PET imaging"],a:1,e:"Corticosteroids can cause lympholysis and alter the diagnostic tissue appearance."}
+];
+const steps = ["Introduction","Patient profile","Presenting complaint","Observations","History","Examination","Differential","Investigations","Results","Diagnosis","Diagnosis review","Treatment priorities","Treatment tray","Plan evaluation","Outcome","Case review","Clinical reasoning","Learning check"];
 
-export default function ClinicalExperience({ onBack }: { onBack: () => void }) {
-  const [tray, setTray] = useState<string[]>([]);
-  const [screen, setScreen] = useState<"library" | "case" | "treatments" | "success" | "review">("library");
-  const [expanded, setExpanded] = useState<string[]>(["insights", "reasoning"]);
-  const [showAll, setShowAll] = useState(false);
-  const [sound, setSound] = useState(true);
-  const toggle = (name: string) => setTray(current => current.includes(name) ? current.filter(x => x !== name) : [...current, name]);
-  const groups = [...new Set(treatments.map(x => x.group))];
-  const planFeedback = {
-    appropriate: tray.filter(x => ["ABVD chemotherapy regimen", "Lymph node excision biopsy", "Nutritional support"].includes(x)),
-    conditional: tray.filter(x => x === "Radiotherapy (select cases)"),
-    notIndicated: tray.filter(x => !["ABVD chemotherapy regimen", "Lymph node excision biopsy", "Nutritional support", "Radiotherapy (select cases)"].includes(x))
+export default function ClinicalExperience({onBack}:{onBack:()=>void}) {
+  const [stage,setStage]=useState(0);
+  const [tests,setTests]=useState<string[]>([]);
+  const [plan,setPlan]=useState<string[]>([]);
+  const [diagnosis,setDiagnosis]=useState("");
+  const [diagnosisChecked,setDiagnosisChecked]=useState(false);
+  const [mcq,setMcq]=useState<Record<number,number>>({});
+  const [mcqSubmitted,setMcqSubmitted]=useState(false);
+  const [mentor,setMentor]=useState(false);
+  const [reviewTab,setReviewTab]=useState("Tests");
+  const [expanded,setExpanded]=useState<number[]>([0,1]);
+  const [notice,setNotice]=useState("");
+  const [caseOpened,setCaseOpened]=useState(false);
+  const testScore=useMemo(()=>tests.filter(x=>["cbc","esr","biopsy"].includes(x)).length,[tests]);
+  const correctDiagnosis=diagnosis==="hodgkin";
+  const hasBiopsy=tests.includes("biopsy");
+  const planGroups=useMemo(()=>({
+    appropriate:plan.filter(x=>["refer","stage","baseline","fertility","protocol","nutrition"].includes(x)),
+    unsafe:plan.filter(x=>["antibiotics","steroids","abvd-now"].includes(x))
+  }),[plan]);
+  const score=(testScore*10)+(correctDiagnosis&&hasBiopsy?30:0)+(planGroups.appropriate.length*5)-(planGroups.unsafe.length*10);
+  const toggle=(list:string[],set:(v:string[])=>void,id:string)=>set(list.includes(id)?list.filter(x=>x!==id):[...list,id]);
+  const next=()=>{setNotice("");setStage(x=>Math.min(17,x+1));};
+  const back=()=>{setNotice("");setStage(x=>Math.max(0,x-1));};
+  const goTo=(n:number)=>{if(n<=stage){setStage(n);setNotice("");}};
+  const canContinue=()=>{
+    if(stage===7&&!tests.length){setNotice("Select at least one investigation before continuing.");return false;}
+    if(stage===9&&(!diagnosis||!diagnosisChecked)){setNotice("Select a working diagnosis and check it before continuing.");return false;}
+    if(stage===12&&!plan.length){setNotice("Add at least one action to your treatment tray.");return false;}
+    return true;
   };
-
-  if (screen === "library") return <main className="replica replica-library">
-    <header className="replica-library-heading">
-      <span className="replica-earned">CLINICAL CASE LIBRARY</span>
-      <h1>Choose a case</h1>
-      <p>Open a patient case and work through the clinical problem before planning management.</p>
-    </header>
-    <button className="replica-case-card" onClick={() => setScreen("case")}>
-      <span className="replica-case-label">CASE 001 · HAEMATOLOGY</span>
-      <strong>Fever and persistent lymphadenopathy</strong>
-      <span className="replica-case-summary">A young adult presents with fever, fatigue, weight loss and painless cervical lymphadenopathy.</span>
-      <span className="replica-case-meta"><span>Intermediate</span><span>History · Examination · Management</span></span>
-      <span className="replica-case-open">Open case <b>→</b></span>
-    </button>
-  </main>;
-
-  if (screen === "case") return <main className="replica replica-case-page">
-    <button className="replica-case-back" onClick={() => setScreen("library")}>← Back to cases</button>
-    <header className="replica-case-intro">
-      <span className="replica-earned">CASE 001 · HAEMATOLOGY</span>
-      <h1>Fever and persistent lymphadenopathy</h1>
-      <p>Meet the patient. Review the information available and decide what to investigate next.</p>
-    </header>
-    <section className="replica-case-panel">
-      <span className="replica-case-label">PRESENTING COMPLAINT</span>
-      <h2>“I have had a fever and a lump in my neck.”</h2>
-      <p>A 24-year-old adult presents with a 6-week history of intermittent fever, progressive fatigue, unintentional weight loss and a painless swelling on the left side of the neck.</p>
-    </section>
-    <section className="replica-case-panel">
-      <h2>History</h2>
-      <ul>
-        <li>Intermittent fever, predominantly in the evenings.</li>
-        <li>Unintentional weight loss and reduced appetite.</li>
-        <li>Painless, progressively enlarging cervical lump.</li>
-        <li>No recent dental infection or obvious local skin infection.</li>
-      </ul>
-    </section>
-    <section className="replica-case-panel">
-      <h2>Examination</h2>
-      <ul>
-        <li>Enlarged, firm, non-tender left cervical lymph node.</li>
-        <li>Splenomegaly on abdominal examination.</li>
-        <li>No acute cardiorespiratory instability in this teaching scenario.</li>
-      </ul>
-    </section>
-    <section className="replica-case-note">
-      <strong>Your task</strong>
-      <p>Build a differential diagnosis, select appropriate investigations and establish a tissue diagnosis before considering treatment.</p>
-    </section>
-    <button className="replica-primary replica-case-continue" onClick={() => setScreen("treatments")}>Continue to case decisions <span>→</span></button>
-    <p className="replica-case-disclaimer">Synthetic educational case. Findings are illustrative and are not a real patient record or a clinical decision-support recommendation.</p>
-  </main>;
-
-  if (screen === "success") return <main className="replica replica-success replica-plan-result">
-    <div className="replica-earned">TREATMENT PLAN REVIEW</div>
-    <h1>{tray.length === 0 ? "No plan submitted" : planFeedback.notIndicated.length ? "Review your selections" : "Plan submitted for review"}</h1>
-    <p className="replica-subtitle">{tray.length === 0 ? "You did not add any items to the tray. Go back, select your proposed actions and evaluate them." : "Feedback below is based on the exact items you placed in the tray."}</p>
-    <section className="replica-case-review replica-plan-feedback">
-      <header>YOUR SELECTED ITEMS ({tray.length})</header>
-      {tray.length === 0 ? <p className="replica-plan-empty">No selections were made.</p> : <>
-        {planFeedback.appropriate.length > 0 && <div className="replica-plan-group"><h4>✓ Appropriate in the stated context</h4>{planFeedback.appropriate.map(item => <p key={item}>• {item}{item === "ABVD chemotherapy regimen" ? " — a recognised option only after confirmed histology, staging and specialist protocol selection." : item === "Lymph node excision biopsy" ? " — a diagnostic step to establish tissue diagnosis, not a treatment." : " — supportive care, not definitive lymphoma treatment."}</p>)}</div>}
-        {planFeedback.conditional.length > 0 && <div className="replica-plan-group conditional"><h4>◇ Conditional / specialist decision</h4>{planFeedback.conditional.map(item => <p key={item}>• {item} — not routine for every patient; depends on stage, response and multidisciplinary planning.</p>)}</div>}
-        {planFeedback.notIndicated.length > 0 && <div className="replica-plan-group caution"><h4>! Not supported by the information provided</h4>{planFeedback.notIndicated.map(item => <p key={item}>• {item}{item.startsWith("Prednisone") ? " — avoid empiric corticosteroids before diagnostic biopsy when clinically safe." : item === "Broad-spectrum antibiotics" ? " — no bacterial infection is established in this case." : " — no indication is established by the case information."}</p>)}</div>}
-      </>}
-      <p className="replica-plan-disclaimer">Educational feedback for this synthetic case only. Actual treatment requires confirmed pathology, staging, patient-specific assessment and specialist oversight.</p>
-    </section>
-    <div className="replica-plan-actions">
-      <button className="replica-primary" onClick={() => setScreen("treatments")}>Revise selections <span>↺</span></button>
-      <button className="replica-primary" onClick={() => setScreen("review")}>Continue to case review <span>→</span></button>
-    </div>
-  </main>;
-
-  if (screen === "review") return <main className="replica replica-review-page">
-    <div className="replica-review-top"><div className="replica-earned">CASE REVIEW</div><h1>Hodgkin Lymphoma</h1><p>Fever, Lymphadenopathy, Splenomegaly</p></div>
-    <div className="replica-review-stack">{reviewSections.map(section => <section className={`replica-accordion ${section.tone}`} key={section.id}>
-      <button className="replica-accordion-head" onClick={() => setExpanded(old => old.includes(section.id) ? old.filter(x => x !== section.id) : [...old, section.id])} aria-expanded={expanded.includes(section.id)}>
-        <span>{section.icon}</span>{section.title}<b>{expanded.includes(section.id) ? "⌃" : "⌄"}</b>
-      </button>
-      {expanded.includes(section.id) && <div className="replica-accordion-body">{section.body.map(([heading, text], i) => <p key={i}>{heading && <strong>{heading}<br/></strong>}{text}</p>)}{section.id === "insights" && <button className="replica-summary">Summary <span>▶</span></button>}</div>}
-    </section>)}</div>
-    <section className="replica-mcq"><h2>Review What You Learned with MCQs</h2><button className="replica-primary">Attempt MCQs <span>→</span></button></section>
-    <div className="replica-bottom-actions"><button>Challenge Friends</button><button className="replica-primary" onClick={onBack}>Continue <span>→</span></button></div>
-    <div className="replica-hills" aria-hidden="true"/>
-  </main>;
-
-  return <main className="replica replica-treatment">
-    <header className="replica-header">
-      <button className="replica-close" onClick={onBack} aria-label="Close">×</button>
-      <h1>Choose the Treatments</h1>
-      <div className="replica-shelf" aria-hidden="true"><span>🌵</span><span>🧴</span><span>💊</span><span>🧪</span></div>
-      <button className="replica-sound" onClick={() => setSound(x => !x)} aria-label={sound ? "Mute sound" : "Enable sound"}>{sound ? "◖))" : "◖"}</button>
-    </header>
-    <section className="replica-tray">
-      <h2>ADD TO TRAY HERE</h2>
-      {tray.length ? <div className="replica-tray-items">{tray.map(x => <button key={x} onClick={() => toggle(x)}>{x} <b>×</b></button>)}</div> : <button className="replica-tray-empty" onClick={() => setShowAll(x => !x)} aria-label="Show tray" aria-expanded={showAll}><span>＋</span></button>}
-    </section>
-    <div className="replica-treatment-list">
-      {groups.map(group => <section className="replica-treatment-group" key={group}>
-        <h2><span>{group === "Medications" ? "💊" : group === "Lifestyle & Preventive Medicine" ? "🍎" : group === "Procedural & Surgical" ? "⚒" : "🩻"}</span>{group}</h2>
-        {treatments.filter(x => x.group === group).map(t => <article className="replica-treatment-row" key={t.name}>
-          <strong>{t.name}</strong><button className={tray.includes(t.name) ? "added" : ""} onClick={() => toggle(t.name)}>{tray.includes(t.name) ? "Added ✓" : "Add to Tray"}</button>
-        </article>)}
-      </section>)}
-    </div>
-    <button className="replica-scroll-down" onClick={() => window.scrollBy({top: window.innerHeight * .78, behavior: "smooth"})} aria-label="Scroll down">⌄</button>
-    <footer className="replica-tools"><button aria-label="History">◴</button><button aria-label="Treatment checklist">☷</button><button className="replica-primary" onClick={() => setScreen("success")}>Evaluate selected plan <span>→</span></button></footer>
-  </main>;
+  const finish=()=>{if(!hasBiopsy){setNotice("A tissue diagnosis has not been selected. The case cannot be marked confirmed.");setStage(7);return;}if(!diagnosisChecked||!correctDiagnosis){setNotice("Your selected diagnosis does not match the case evidence. Revisit the diagnosis stage.");setStage(9);return;}if(planGroups.unsafe.length){setNotice("Your plan contains unsafe or unsupported actions. Revise it before completing.");setStage(12);return;}if(!planGroups.appropriate.includes("refer")||!planGroups.appropriate.includes("stage")){setNotice("Your plan must include specialist referral and staging before it can be completed.");setStage(12);return;}setStage(14);setNotice("");};
+  const renderOptions=(items:Choice[],selected:string[],setter:(v:string[])=>void)=> <div className="atrium-options">{items.map(item=><label className={selected.includes(item.id)?"selected":""} key={item.id}><input type="checkbox" checked={selected.includes(item.id)} onChange={()=>toggle(selected,setter,item.id)}/><span><strong>{item.title}</strong><small>{item.detail}</small></span><em>{item.cost} cr</em></label>)}</div>;
+  if(!caseOpened)return <section className="atrium-shell"><header className="atrium-library-hero"><span>CLINICAL CASE LIBRARY</span><h1>Choose your clinical challenge</h1><p>One complete, interactive teaching case. Your choices determine the investigation results, feedback and outcome.</p></header><button className="atrium-case-card" onClick={()=>setCaseOpened(true)}><span>HAEMATOLOGY · INTERMEDIATE</span><h2>Fever and persistent lymphadenopathy</h2><p>A 24-year-old adult presents with intermittent fever, fatigue, weight loss and a painless cervical swelling.</p><footer><span>18 stages</span><span>25–35 min</span><b>Start case →</b></footer></button><p className="atrium-disclaimer">Synthetic educational scenario. Not a real patient record or a validated clinical decision-support tool.</p></section>;
+  return <section className="atrium-shell">
+    <header className="atrium-top"><button onClick={onBack} aria-label="Exit case">×</button><div><small>SURGECTOMY / CLINICALS</small><strong>Fever and persistent lymphadenopathy</strong></div><button onClick={()=>setMentor(x=>!x)}>{mentor?"Mentor on":"Mentor"}</button></header>
+    <div className="atrium-progress"><span>CASE {String(stage+1).padStart(2,"0")} / 18</span><div><i style={{width:`${((stage+1)/18)*100}%`}}/></div><span>{Math.round(((stage+1)/18)*100)}%</span></div>
+    <nav className="atrium-step-nav">{steps.map((s,i)=><button key={s} className={i===stage?"active":i<stage?"done":""} onClick={()=>goTo(i)} aria-current={i===stage?"step":undefined}>{i+1}</button>)}</nav>
+    {mentor&&<aside className="atrium-mentor"><strong>MENTOR MODE</strong><p>{stage<7?"Start broad. Separate the patient's symptoms, time course and red flags before ordering tests.":stage<11?"A tissue diagnosis is required. ESR, CRP and ferritin cannot confirm lymphoma.": "Confirm histology and stage before selecting specialist-directed treatment."}</p></aside>}
+    {notice&&<p className="atrium-notice" role="alert">{notice}</p>}
+    <main className="atrium-stage">
+      <p className="atrium-kicker">STAGE {String(stage+1).padStart(2,"0")} · {steps[stage].toUpperCase()}</p>
+      {stage===0&&<><h1>Welcome to the case</h1><p className="atrium-lead">A clinical reasoning challenge. You are the clinician. Your decisions determine what information becomes available and how the case is assessed.</p><div className="atrium-illustration">✚</div><h2>Your objectives</h2><ul><li>Interpret a structured history and examination.</li><li>Select investigations within a limited credit budget.</li><li>Establish a diagnosis from the available evidence.</li><li>Build a safe, sequenced management plan.</li></ul></>}
+      {stage===1&&<><h1>Meet the patient</h1><div className="atrium-patient"><span>24</span><div><h2>Alex Morgan</h2><p>24 years · Adult · They/them</p><small>Fictional patient · Haematology</small></div></div><p className="atrium-lead">A previously well young adult attends the outpatient clinic with a persistent neck swelling.</p><dl><dt>Occupation</dt><dd>Graduate student</dd><dt>Referral</dt><dd>Primary care assessment</dd><dt>Source</dt><dd>Patient history</dd></dl></>}
+      {stage===2&&<><h1>Presenting complaint</h1><blockquote>“I've had a lump in my neck for several weeks. I've also been feeling unusually tired and feverish.”</blockquote><h2>What matters first?</h2><p>Progressive, painless lymph-node enlargement with constitutional symptoms needs structured assessment. Ask about duration, distribution, infection exposure, medication, immune status and systemic symptoms.</p><div className="atrium-callout"><b>Clinical prompt</b><p>Do not anchor on infection or malignancy before examining the whole patient.</p></div></>}
+      {stage===3&&<><h1>Initial observations</h1><div className="atrium-vitals">{[["Temperature","38.1 °C"],["Pulse","102 /min"],["Blood pressure","118/74 mmHg"],["Respiratory rate","18 /min"],["SpO₂","98% room air"],["Pain","2 / 10"]].map(([a,b])=><article key={a}><small>{a}</small><strong>{b}</strong></article>)}</div><p>Febrile and mildly tachycardic, but normotensive with preserved oxygenation. Repeat observations and assess for deterioration.</p></>}
+      {stage===4&&<><h1>History of presenting illness</h1><dl><dt>Duration</dt><dd>Six weeks of progressive left cervical swelling.</dd><dt>Constitutional</dt><dd>Intermittent evening fever, drenching night sweats, fatigue and unintentional weight loss.</dd><dt>Local symptoms</dt><dd>No dental pain, sore throat or overlying skin infection.</dd><dt>Exposure</dt><dd>No known TB contact; ask about travel, occupational and household exposures.</dd><dt>Past history</dt><dd>No known chronic disease, immunosuppression or previous malignancy.</dd><dt>Medication</dt><dd>No regular medicines or recent corticosteroid use reported.</dd><dt>Allergies</dt><dd>No known drug allergies reported in this synthetic scenario.</dd><dt>Family / social</dt><dd>No relevant family history supplied; never smoker.</dd></dl></>}
+      {stage===5&&<><h1>Clinical examination</h1><h2>General and lymphatic examination</h2><ul><li>Alert, mildly pale, febrile; no respiratory distress.</li><li>Firm, rubbery, non-tender left lower cervical lymph node, approximately 2.5 cm.</li><li>No overlying erythema, warmth or fluctuation.</li><li>Small additional non-tender supraclavicular node.</li><li>Splenic tip palpable; no focal abdominal tenderness.</li><li>No obvious oral, dental or skin source of infection.</li></ul><div className="atrium-callout"><b>Examination interpretation</b><p>Persistent non-tender lymphadenopathy and constitutional symptoms raise concern for lymphoma, but infection and other causes remain in the differential.</p></div></>}
+      {stage===6&&<><h1>Build your differential</h1><p>Consider the pattern before ordering investigations. Choose the leading working diagnosis at the next stage; alternatives remain relevant.</p><div className="atrium-differentials">{diagnoses.map(d=><article key={d.id}><b>{d.title}</b><p>{d.why}</p></article>)}</div></>}
+      {stage===7&&<><h1>Choose investigations</h1><p>Add tests to your tray. Results are only revealed for tests you select. Credits are a teaching mechanic, not real-world test prices.</p><div className="atrium-credit">AVAILABLE CREDITS <b>12</b> <span>Selected: {investigations.filter(x=>tests.includes(x.id)).reduce((a,x)=>a+x.cost,0)} / 12</span></div>{renderOptions(investigations,tests,(v)=>{const cost=investigations.filter(x=>v.includes(x.id)).reduce((a,x)=>a+x.cost,0);if(cost>12){setNotice("Your investigation tray exceeds the 12-credit limit.");return;}setTests(v);setNotice("");})}<aside className="atrium-tray"><h3>INVESTIGATION TRAY · {tests.length}</h3>{tests.length?investigations.filter(x=>tests.includes(x.id)).map(x=><p key={x.id}>{x.title} <button onClick={()=>toggle(tests,setTests,x.id)}>Remove</button></p>):<p>Your selected investigations appear here.</p>}</aside></>}
+      {stage===8&&<><h1>Investigation results</h1><p>Only selected tests return results. A test not ordered remains unavailable.</p>{tests.length?investigations.filter(x=>tests.includes(x.id)).map(x=><article className="atrium-result" key={x.id}><h3>{x.title}</h3><p>{x.id==="cbc"?"Mild normocytic anaemia; mild leukocytosis.":x.id==="esr"?"ESR and CRP are elevated; supportive evidence of inflammation only.":x.id==="biopsy"?"Excisional biopsy: nodal architecture effaced by scattered Hodgkin/Reed–Sternberg cells in an appropriate inflammatory background. Immunophenotype is compatible with classical Hodgkin lymphoma in this synthetic case.":x.id==="ferritin"?"Ferritin is elevated, compatible with an acute-phase response; non-specific.":x.id==="pet"?"Not performed at this point. Staging PET-CT is appropriate after histological confirmation and specialist planning.":x.id==="cultures"?"No growth at 48 hours in this synthetic scenario; interpret with clinical context.":"TB testing is negative in this synthetic scenario; a negative result does not exclude all forms of TB."}</p><small>{x.id==="biopsy"?"Diagnostic result":"Supportive / context-dependent result"} </small></article>):<p className="atrium-empty">No tests were selected. No investigation results are available.</p>}</>}
+      {stage===9&&<><h1>What is your working diagnosis?</h1><p>Choose one. A definitive teaching diagnosis is only confirmed if the selected investigations include an adequate biopsy.</p><div className="atrium-options single">{diagnoses.map(d=><label className={diagnosis===d.id?"selected":""} key={d.id}><input type="radio" name="diagnosis" checked={diagnosis===d.id} onChange={()=>{setDiagnosis(d.id);setDiagnosisChecked(false);}}/><span><strong>{d.title}</strong><small>{d.why}</small></span></label>)}</div><button className="atrium-secondary" onClick={()=>setDiagnosisChecked(true)}>Check diagnosis</button>{diagnosisChecked&&<div className={correctDiagnosis&&hasBiopsy?"atrium-feedback good":"atrium-feedback caution"}><b>{!hasBiopsy?"Not yet confirmed":correctDiagnosis?"Correct diagnosis":"Not the best fit"}</b><p>{!hasBiopsy?"You have not selected an excisional biopsy. The diagnosis cannot be confirmed from symptoms and inflammatory markers alone.":correctDiagnosis?"The selected diagnosis is consistent with the synthetic biopsy result.": "Revisit the biopsy result and immunophenotype. Compare the alternatives without treating symptoms as definitive."}</p></div>}</>}
+      {stage===10&&<><h1>Diagnosis checkpoint</h1><div className="atrium-diagnosis-result"><span>CASE DIAGNOSIS</span><h2>{hasBiopsy?"Classical Hodgkin lymphoma":"Diagnosis not confirmed"}</h2><p>{hasBiopsy?"The synthetic excisional biopsy supports classical Hodgkin lymphoma. Subtype confirmation depends on histology and immunophenotyping.":"No tissue diagnosis is available. Return to investigations and select an appropriate biopsy."}</p></div><h2>Your answer</h2><p>{diagnoses.find(x=>x.id===diagnosis)?.title||"No diagnosis selected"}</p><p>{correctDiagnosis&&hasBiopsy?"Your working diagnosis matches the available tissue result.": "Your diagnosis has not been confirmed by the selected evidence."}</p></>}
+      {stage===11&&<><h1>Treatment priorities</h1><ol><li>Confirm pathology and immunophenotype.</li><li>Refer to haematology / oncology.</li><li>Complete specialist-directed staging.</li><li>Assess fitness, organ function, fertility and patient goals.</li><li>Agree protocol-based treatment with the multidisciplinary team.</li></ol><div className="atrium-callout"><b>Sequencing matters</b><p>Do not start lymphoma-directed systemic treatment before tissue diagnosis and staging unless an exceptional urgent specialist decision is made.</p></div></>}
+      {stage===12&&<><h1>Build your management tray</h1><p>Select the actions you would include. Your selected items determine the plan review and final outcome.</p>{renderOptions(treatments,plan,(v)=>{setPlan(v);setNotice("");})}<aside className="atrium-tray"><h3>MANAGEMENT TRAY · {plan.length}</h3>{plan.length?treatments.filter(x=>plan.includes(x.id)).map(x=><p key={x.id}>{x.title} <button onClick={()=>toggle(plan,setPlan,x.id)}>Remove</button></p>):<p>Add management priorities to your tray.</p>}</aside></>}
+      {stage===13&&<><h1>Evaluate your plan</h1><section className="atrium-evaluation"><h2>YOUR SELECTED ACTIONS ({plan.length})</h2>{planGroups.appropriate.length>0&&<><h3>✓ Appropriate priorities</h3>{planGroups.appropriate.map(id=><p key={id}>• {treatments.find(x=>x.id===id)?.title}</p>)}</>}{planGroups.unsafe.length>0&&<><h3 className="warn">! Unsafe or unsupported choices</h3>{planGroups.unsafe.map(id=><p key={id}>• {treatments.find(x=>x.id===id)?.title} — {treatments.find(x=>x.id===id)?.detail}</p>)}</>}{!planGroups.unsafe.length&&planGroups.appropriate.length>0&&<p>Your selected actions avoid the explicit unsafe choices. Check that referral, staging and baseline assessment are included.</p>}</section></>}
+      {stage===14&&<><div className="atrium-outcome"><span>CASE REVIEW COMPLETE</span><strong>{score}</strong><small>LEARNING POINTS</small><h1>{correctDiagnosis&&hasBiopsy&&planGroups.unsafe.length===0?"A reasoned plan":"Case reviewed — improvement points identified"}</h1><p>{correctDiagnosis&&hasBiopsy?"You identified the teaching diagnosis from tissue evidence. Your plan has been reviewed against the case priorities.":"The case is not marked as a fully correct pathway. Review the feedback and improve your selections."}</p><div className="atrium-outcome-stats"><span>Investigations: {testScore}/3</span><span>Diagnosis: {correctDiagnosis&&hasBiopsy?"Supported":"Not confirmed"}</span><span>Plan: {planGroups.unsafe.length?"Needs revision":"Reviewed"}</span></div></div></>}
+      {stage===15&&<><h1>Case review</h1><div className="atrium-tabs">{["Tests","Diagnosis","Treatment"].map(t=><button className={reviewTab===t?"active":""} onClick={()=>setReviewTab(t)} key={t}>{t}</button>)}</div>{reviewTab==="Tests"?<><h2>Efficient test choices</h2><p>{tests.length?tests.map(id=>investigations.find(x=>x.id===id)?.title).join(" · "):"No investigations were selected."}</p><h3>Essential diagnostic step</h3><p>{hasBiopsy?"Excisional biopsy was selected and returned a synthetic diagnostic result.":"Excisional lymph-node biopsy was not selected; diagnosis remains unconfirmed."}</p></>:reviewTab==="Diagnosis"?<><h2>Diagnosis review</h2><p>Your selection: {diagnoses.find(x=>x.id===diagnosis)?.title||"None"}</p><p>Teaching diagnosis: Classical Hodgkin lymphoma. Confirmation requires the selected biopsy result.</p></>:<><h2>Treatment review</h2><p>{plan.length?plan.map(id=>treatments.find(x=>x.id===id)?.title).join(" · "):"No treatment actions selected."}</p><p>Referral, staging and patient-specific specialist planning must precede systemic treatment.</p></>}</>}
+      {stage===16&&<><h1>Clinical reasoning review</h1><div className="atrium-accordions">{review.map(([title,body],i)=><article key={title}><button onClick={()=>setExpanded(v=>v.includes(i)?v.filter(x=>x!==i):[...v,i])}><span>{title}</span><b>{expanded.includes(i)?"−":"+"}</b></button>{expanded.includes(i)&&<p>{body}</p>}</article>)}</div></>}
+      {stage===17&&<><h1>Learning check</h1><p>Answer all three questions to complete the review. Your score and explanations will reflect your responses.</p>{questions.map((q,i)=><fieldset className="atrium-mcq" key={q.q}><legend>{i+1}. {q.q}</legend>{q.o.map((option,j)=><label key={option}><input type="radio" name={`mcq-${i}`} checked={mcq[i]===j} onChange={()=>{setMcq(v=>({...v,[i]:j}));setMcqSubmitted(false);}}/>{option}</label>)}{mcqSubmitted&&<div className={mcq[i]===q.a?"good":"caution"}><b>{mcq[i]===q.a?"Correct":"Review this answer"}</b><p>{q.e}</p></div>}</fieldset>)}<button className="atrium-secondary" onClick={()=>setMcqSubmitted(true)} disabled={Object.keys(mcq).length!==questions.length}>Submit answers</button>{mcqSubmitted&&<div className="atrium-feedback">Score: {questions.filter((q,i)=>mcq[i]===q.a).length} / {questions.length}</div>}</>}
+    </main>
+    <footer className="atrium-footer"><button className="atrium-secondary" onClick={back} disabled={stage===0}>← Back</button><span>{stage+1} of 18</span>{stage===13?<button className="atrium-primary" onClick={finish}>Submit plan →</button>:stage===14?<button className="atrium-primary" onClick={next}>Continue to review →</button>:stage===17?<button className="atrium-primary" onClick={onBack} disabled={!mcqSubmitted}>Finish case →</button>:<button className="atrium-primary" onClick={()=>{if(canContinue())next();}}>Continue →</button>}</footer>
+    <p className="atrium-disclaimer">Synthetic educational case · Not a real patient record · Not validated for clinical decision support. Treatment decisions require current local guidance, patient-specific assessment and specialist oversight.</p>
+  </section>;
 }
