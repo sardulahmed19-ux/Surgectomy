@@ -2653,3 +2653,79 @@ footer {
  .clinical-workspace .clinical-treatment-group label button {grid-column:2;justify-self:start}
  .clinical-workspace .clinical-review-tabs button {font-size:.82rem}
 }
+
+
+/* Screenshot-faithful clinical case experience */
+.replica{--r-orange:#f47d2b;--r-orange-dark:#f07824;--r-peach:#f9dfc4;--r-peach-border:#f7c99d;--r-ink:#1c2235;--r-muted:#5f6f9d;--r-line:#d7dce7;position:relative;min-height:100vh;width:100%;overflow:hidden;background:#fff;color:var(--r-ink);font-family:Figtree,system-ui,sans-serif;padding:24px 30px 64px}
+.replica button{font:inherit;cursor:pointer}
+.replica-treatment{background:linear-gradient(180deg,#fff6e9 0,#fff 40%);padding-bottom:150px}
+.replica-header{height:225px;position:relative;display:flex;align-items:flex-start;padding-top:94px;gap:30px}
+.replica-header h1{font-size:clamp(24px,4.5vw,36px);font-weight:750;white-space:nowrap;margin:27px 0 0;z-index:1}
+.replica-close{width:94px;height:94px;border:0;border-radius:25px;background:#fff;color:#647294;font-size:48px;line-height:1}
+.replica-shelf{position:absolute;right:-12px;top:-22px;width:43%;height:165px;background:linear-gradient(#fce8d4 0 25%,transparent 25%);border-bottom:10px solid #fce8d4;display:flex;align-items:flex-end;justify-content:space-around;font-size:48px;opacity:.78}
+.replica-sound{position:absolute;right:0;top:100px;width:102px;height:94px;border:0;border-radius:28px;background:var(--r-orange);color:white;font-size:30px}
+.replica-tray{position:sticky;top:0;z-index:4;min-height:300px;margin:10px 0 42px;padding:22px 14px 28px;border:10px solid var(--r-peach-border);border-radius:42px;background:var(--r-peach);text-align:center}
+.replica-tray h2{margin:0 0 16px;color:var(--r-orange);font-size:30px;font-weight:750}
+.replica-tray-empty{width:258px;height:138px;border:5px dashed #f8d1ad;border-radius:30px;background:white;color:#f8d1ad;font-size:72px}
+.replica-tray-items{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.replica-tray-items button{border:1px solid #f5c69b;border-radius:16px;background:white;padding:10px 14px;color:var(--r-ink);font-weight:650}
+.replica-treatment-list{display:grid;gap:42px}
+.replica-treatment-group h2{display:flex;align-items:center;gap:12px;margin:0 0 24px;font-size:29px;font-weight:750}
+.replica-treatment-group h2 span{font-size:38px}
+.replica-treatment-row{min-height:112px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px;padding:18px 30px;border:4px solid var(--r-line);border-radius:38px;background:white;box-shadow:0 4px 0 #d8dce6}
+.replica-treatment-row strong{font-size:clamp(18px,3vw,29px);font-weight:700;line-height:1.45}
+.replica-treatment-row button{flex:none;border:0;border-radius:23px;background:var(--r-peach);color:var(--r-orange);font-size:clamp(16px,2.7vw,25px);font-weight:750;padding:18px 30px}
+.replica-treatment-row button.added{background:#d7f7f5;color:#009fa9}
+.replica-scroll-down{position:fixed;right:30px;bottom:180px;z-index:6;width:90px;height:90px;border:0;border-radius:50%;background:#171e33;color:white;font-size:38px;box-shadow:0 4px 12px #0002}
+.replica-tools{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:22px;padding:20px 30px 30px;background:linear-gradient(180deg,#ffffffd9,#fff 28%)}
+.replica-tools>button:not(.replica-primary){width:102px;height:102px;border:6px solid var(--r-orange);border-radius:30px;background:#fff;color:var(--r-orange);font-size:48px}
+.replica-primary{display:flex;align-items:center;justify-content:center;gap:20px;border:0;border-radius:22px;background:#ff7900;color:white;font-size:26px;font-weight:750;padding:22px 36px}
+.replica-tools .replica-primary{margin-left:auto}
+.replica-success{min-height:100vh;text-align:center;padding-top:120px;background:linear-gradient(180deg,#baf4f5 0,#fff 35%)}
+.replica-sky{position:absolute;inset:0 0 auto;height:220px;pointer-events:none}
+.replica-cloud{position:absolute;top:100px;width:38%;height:25px;border-radius:50%;background:white;filter:blur(1px)}
+.cloud-one{left:15%}.cloud-two{right:-5%;top:180px}
+.replica-earned{position:relative;color:var(--r-muted);font-size:31px;font-weight:800;letter-spacing:1px}
+.replica-score{font-size:100px;font-weight:800;line-height:1.05}
+.replica-burst{height:300px;display:grid;place-items:center;color:#1bcbd3;font-size:230px;line-height:1;filter:drop-shadow(0 0 30px #b4f5f4)}
+.replica-success h1{font-size:42px;margin:20px 0;color:var(--r-ink)}
+.replica-subtitle{font-size:30px;line-height:1.5;color:var(--r-muted);font-weight:700}
+.replica-patient{width:215px;height:150px;margin:42px auto 35px;border-radius:32px;background:linear-gradient(135deg,#e9a95b,#1caeaa 48%,#f6c47d);display:flex;align-items:center;justify-content:space-evenly;color:#fff;font-size:42px;box-shadow:0 10px 0 -3px #fff,0 15px 0 -5px #138c87}
+.replica-patient i{position:absolute}
+.replica-success h2{font-size:50px;color:#ff7900;margin:25px 0 10px}
+.replica-success h3{font-size:34px;margin:0 0 48px}
+.replica-case-review{border:6px solid var(--r-line);border-radius:44px;padding:28px 22px;text-align:left;min-height:650px}
+.replica-case-review header{text-align:center;color:var(--r-muted);font-size:25px;font-weight:800}
+.replica-case-review nav{display:flex;justify-content:space-around;border-bottom:2px solid #d9d4dd;margin:30px 0 65px}
+.replica-case-review nav button{border:0;background:none;color:var(--r-muted);font-size:27px;font-weight:700;padding:18px}
+.replica-case-review nav button.active{color:#ff7900;border-bottom:5px solid #ff7900}
+.replica-review-tab{font-size:27px;font-weight:650;line-height:1.8}
+.replica-review-tab h4{color:#00a5ad;font-size:26px;margin:0 0 22px}
+.replica-review-tab .brown{color:#8c5a20}
+.replica-review-tab hr{border:0;border-top:2px dashed var(--r-line);margin:36px 0}
+.replica-success-continue{margin:35px auto}
+.replica-review-page{padding-top:70px;background:linear-gradient(180deg,#c5f5f5 0,#fff 280px)}
+.replica-review-top{text-align:center;padding:20px 0 45px}
+.replica-review-top h1{font-size:48px;color:#ff7900;margin:22px 0 10px}
+.replica-review-top p{font-size:29px;font-weight:700}
+.replica-review-stack{display:grid;gap:38px}
+.replica-accordion{border:6px solid;border-radius:48px;overflow:hidden}
+.replica-accordion.teal{border-color:#00a6af;background:#ddfbfc}
+.replica-accordion.orange{border-color:#ff7900;background:#fff0e3}
+.replica-accordion-head{width:100%;min-height:90px;display:flex;align-items:center;gap:14px;padding:18px 24px;border:0;background:transparent;text-align:left;font-size:28px;font-weight:800}
+.replica-accordion.teal .replica-accordion-head{color:#00a1aa}
+.replica-accordion.orange .replica-accordion-head{color:#f07800}
+.replica-accordion-head b{margin-left:auto;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#171e33;color:white;font-size:28px}
+.replica-accordion-body{padding:8px 34px 30px;font-size:24px;line-height:1.65}
+.replica-accordion-body p{margin:16px 0}
+.replica-accordion-body strong{font-size:27px}
+.replica-summary{display:block;margin:20px auto;border:0;border-radius:32px;background:white;padding:15px 24px;font-size:24px;font-weight:750}
+.replica-summary span{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#00a6af;color:white}
+.replica-mcq{margin:90px 0;border:6px solid var(--r-line);border-radius:44px;padding:32px 24px}
+.replica-mcq h2{font-size:34px}
+.replica-mcq .replica-primary{width:100%}
+.replica-bottom-actions{display:flex;gap:22px;margin:80px 0}
+.replica-bottom-actions>button:first-child{border:6px solid #ff7900;border-radius:28px;background:white;color:#ff7900;font-size:26px;font-weight:750;padding:20px}
+.replica-bottom-actions .replica-primary{flex:1}
+.replica-hills{height:260px;margin:0 -30px;background:#ffdfb3;clip-path:polygon(0 45%,15% 55%,32% 30%,50% 20%,68% 28%,85% 55%,100% 60%,100% 100%,0 100%)}
+@media(max-width:640px){.replica{padding:16px 18px 48px}.replica-header{height:210px;padding-top:94px;gap:16px}.replica-close{width:76px;height:76px;border-radius:22px}.replica-header h1{font-size:24px;white-space:normal;margin-top:20px}.replica-shelf{width:55%;font-size:30px}.replica-sound{top:95px;width:78px;height:76px}.replica-tray{min-height:250px;border-width:8px;border-radius:36px}.replica-tray h2{font-size:24px}.replica-treatment-group h2{font-size:22px}.replica-treatment-row{min-height:88px;padding:14px 18px;border-radius:32px;border-width:3px}.replica-treatment-row strong{font-size:17px}.replica-treatment-row button{font-size:15px;padding:15px 18px;border-radius:20px}.replica-scroll-down{width:76px;height:76px;right:20px;bottom:140px}.replica-tools{padding:16px 18px 24px;gap:14px}.replica-tools>button:not(.replica-primary){width:76px;height:76px;border-width:5px;border-radius:25px;font-size:36px}.replica-tools .replica-primary{display:none}.replica-success{padding-top:90px}.replica-score{font-size:82px}.replica-burst{height:230px;font-size:180px}.replica-success h1{font-size:29px}.replica-subtitle{font-size:20px}.replica-success h2{font-size:34px}.replica-success h3{font-size:21px}.replica-case-review{padding:20px 14px;border-width:4px;border-radius:34px}.replica-case-review nav{margin:20px 0 38px}.replica-case-review nav button{font-size:19px;padding:12px 5px}.replica-review-tab{font-size:19px}.replica-review-tab h4{font-size:19px}.replica-review-page{padding-top:48px}.replica-review-top h1{font-size:36px}.replica-review-top p{font-size:21px}.replica-accordion{border-width:4px;border-radius:36px}.replica-accordion-head{font-size:19px;min-height:72px;padding:14px}.replica-accordion-head b{width:38px;height:38px;font-size:22px}.replica-accordion-body{padding:4px 20px 22px;font-size:17px}.replica-accordion-body strong{font-size:19px}.replica-summary{font-size:18px}.replica-mcq{margin:55px 0;padding:22px 16px;border-width:4px}.replica-mcq h2{font-size:24px}.replica-bottom-actions{gap:12px;margin:50px 0}.replica-bottom-actions>button:first-child{font-size:16px;padding:15px 10px;border-width:4px}.replica-bottom-actions .replica-primary{font-size:18px;padding:16px 12px}.replica-primary{font-size:18px}}
