@@ -2862,3 +2862,11 @@ footer {
     height: 46px;
   }
 }
+
+
+@media (max-width: 640px) {
+  /* Native touch scrolling is clearer than a floating control over treatment cards. */
+  .replica-treatment .replica-scroll-down {
+    display: none;
+  }
+}
