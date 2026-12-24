@@ -2862,3 +2862,10 @@ footer {
     height: 46px;
   }
 }
+
+
+@media (max-width: 640px) {
+  .replica-treatment .replica-scroll-down {
+    display: none;
+  }
+}
