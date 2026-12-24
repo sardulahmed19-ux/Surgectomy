@@ -3109,3 +3109,34 @@ footer {
 .atrium-footer{position:sticky;bottom:0;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px -22px 0;padding:15px 22px calc(15px + env(safe-area-inset-bottom));border-top:1px solid #e9e5de;background:#ffffffed;backdrop-filter:blur(12px)}
 .atrium-footer>span{color:#77819a;font-size:12px;font-weight:750}
 @media(max-width:640px){.atrium-shell{padding:12px 12px 100px}.atrium-stage{padding:20px 16px;border-radius:25px;min-height:390px}.atrium-top strong{font-size:13px}.atrium-step-nav{margin-inline:-4px}.atrium-vitals{grid-template-columns:repeat(2,minmax(0,1fr))}.atrium-differentials{grid-template-columns:1fr}.atrium-stage dl{grid-template-columns:1fr;gap:4px}.atrium-stage dd{margin-bottom:8px}.atrium-options label{grid-template-columns:20px minmax(0,1fr);padding:13px;gap:9px}.atrium-options label em{grid-column:2}.atrium-credit{flex-wrap:wrap}.atrium-credit span{width:100%;margin-left:0}.atrium-footer{margin-inline:-12px;padding-inline:12px}.atrium-footer button{flex:1;min-width:0;padding:12px 8px;font-size:14px}.atrium-patient{align-items:flex-start}.atrium-patient>span{width:60px;height:60px;flex:none}.atrium-case-card{padding:20px}.atrium-library-hero{padding:25px 16px}}
+
+/* Specialty-first case library refinements */
+.atrium-specialty-library{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;margin:24px 0 34px}
+.atrium-specialty-library button{display:flex;min-width:0;min-height:92px;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:12px 6px;border:1px solid #e5e4e8;border-radius:18px;background:#fff;color:#536078;cursor:pointer;transition:transform .16s,border-color .16s,background .16s}
+.atrium-specialty-library button:hover{transform:translateY(-2px);border-color:#efbd8c}
+.atrium-specialty-library button.active{border:2px solid #ef9a55;background:#fff4e9;color:#b9652b}
+.atrium-specialty-library button>span{display:grid;place-items:center;width:39px;height:39px;border-radius:13px;background:#e9f7f5;color:#168d8b;font-size:23px;font-weight:700}
+.atrium-specialty-library button.active>span{background:#fbe1c8;color:#c66c2d}
+.atrium-specialty-library button small{font-size:11px;font-weight:750;text-align:center;line-height:1.2}
+.atrium-library-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 14px}
+.atrium-library-heading>div>span{color:#a16c40;font-size:10px;font-weight:850;letter-spacing:1.4px}
+.atrium-library-heading h2{margin:5px 0 0;font-size:24px}
+.atrium-library-heading>small{padding:7px 10px;border-radius:20px;background:#eef7f5;color:#44827c;font-size:10px;font-weight:800;letter-spacing:.5px}
+.atrium-case-card{display:grid;grid-template-columns:180px minmax(0,1fr);gap:22px;align-items:stretch;padding:18px;text-align:left;cursor:pointer}
+.atrium-case-art{position:relative;display:grid;place-items:center;min-height:180px;overflow:hidden;border-radius:20px;background:radial-gradient(circle at 50% 38%,#fff6e9 0,#f7dfc7 58%,#f0caa9 100%)}
+.atrium-case-art>span{display:grid;place-items:center;width:94px;height:94px;border:1px solid #e5b88e;border-radius:50%;background:#fff8ef;color:#bd7545;font-size:52px}
+.atrium-case-art>i{position:absolute;right:23px;bottom:20px;display:grid;place-items:center;width:35px;height:35px;border-radius:12px;background:#e3f6f2;color:#158e88;font-size:19px;font-style:normal}
+.atrium-case-copy{display:flex;min-width:0;flex-direction:column;justify-content:center}
+.atrium-case-copy>span{color:#b16d38;font-size:10px;font-weight:850;letter-spacing:1.2px}
+.atrium-case-copy h2{margin:10px 0 8px;font-size:clamp(21px,3vw,29px);line-height:1.2}
+.atrium-case-copy p{margin:0 0 18px;color:#657089;font-size:14px;line-height:1.6}
+.atrium-case-copy footer{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding-top:13px;border-top:1px solid #eee4da;color:#788197;font-size:11px}
+.atrium-case-copy footer b{margin-left:auto;color:#d87935;font-size:14px}
+.atrium-library-empty{padding:45px 20px;border:1px dashed #e4c7ac;border-radius:22px;background:#fffaf5;text-align:center}
+.atrium-library-empty>span{color:#cf8850;font-size:35px}
+.atrium-library-empty h3{margin:12px 0 5px}
+.atrium-library-empty p{color:#6c7890;font-size:14px}
+.atrium-library-empty button{margin-top:10px;padding:10px 15px;border:1px solid #edb987;border-radius:13px;background:#fff;color:#b96b34;font-weight:750}
+.atrium-footer>span{font-size:10px;letter-spacing:1px}
+@media(max-width:760px){.atrium-specialty-library{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.atrium-specialty-library button{min-height:82px}.atrium-case-card{grid-template-columns:1fr;gap:15px}.atrium-case-art{min-height:130px}.atrium-case-art>span{width:76px;height:76px;font-size:42px}.atrium-case-copy footer{gap:8px}.atrium-library-heading h2{font-size:21px}}
+@media(max-width:390px){.atrium-specialty-library{grid-template-columns:repeat(3,minmax(0,1fr))}.atrium-library-heading>small{font-size:9px}.atrium-footer>span{display:none}}

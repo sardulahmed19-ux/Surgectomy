@@ -56,6 +56,7 @@ export default function ClinicalExperience({onBack}:{onBack:()=>void}) {
   const [expanded,setExpanded]=useState<number[]>([0,1]);
   const [notice,setNotice]=useState("");
   const [caseOpened,setCaseOpened]=useState(false);
+  const [selectedSpecialty,setSelectedSpecialty]=useState("All cases");
   const testScore=useMemo(()=>tests.filter(x=>["cbc","esr","biopsy"].includes(x)).length,[tests]);
   const correctDiagnosis=diagnosis==="hodgkin";
   const hasBiopsy=tests.includes("biopsy");
@@ -67,24 +68,33 @@ export default function ClinicalExperience({onBack}:{onBack:()=>void}) {
   const toggle=(list:string[],set:(v:string[])=>void,id:string)=>set(list.includes(id)?list.filter(x=>x!==id):[...list,id]);
   const next=()=>{setNotice("");setStage(x=>Math.min(17,x+1));};
   const back=()=>{setNotice("");setStage(x=>Math.max(0,x-1));};
-  const goTo=(n:number)=>{if(n<=stage){setStage(n);setNotice("");}};
   const canContinue=()=>{
     if(stage===7&&!tests.length){setNotice("Select at least one investigation before continuing.");return false;}
     if(stage===9&&(!diagnosis||!diagnosisChecked)){setNotice("Select a working diagnosis and check it before continuing.");return false;}
     if(stage===12&&!plan.length){setNotice("Add at least one action to your treatment tray.");return false;}
     return true;
   };
-  const finish=()=>{if(!hasBiopsy){setNotice("A tissue diagnosis has not been selected. The case cannot be marked confirmed.");setStage(7);return;}if(!diagnosisChecked||!correctDiagnosis){setNotice("Your selected diagnosis does not match the case evidence. Revisit the diagnosis stage.");setStage(9);return;}if(planGroups.unsafe.length){setNotice("Your plan contains unsafe or unsupported actions. Revise it before completing.");setStage(12);return;}if(!planGroups.appropriate.includes("refer")||!planGroups.appropriate.includes("stage")){setNotice("Your plan must include specialist referral and staging before it can be completed.");setStage(12);return;}setStage(14);setNotice("");};
+  const finish=()=>{setNotice("");setStage(14);};
   const renderOptions=(items:Choice[],selected:string[],setter:(v:string[])=>void)=> <div className="atrium-options">{items.map(item=><label className={selected.includes(item.id)?"selected":""} key={item.id}><input type="checkbox" checked={selected.includes(item.id)} onChange={()=>toggle(selected,setter,item.id)}/><span><strong>{item.title}</strong><small>{item.detail}</small></span><em>{item.cost} cr</em></label>)}</div>;
-  if(!caseOpened)return <section className="atrium-shell"><header className="atrium-library-hero"><span>CLINICAL CASE LIBRARY</span><h1>Choose your clinical challenge</h1><p>One complete, interactive teaching case. Your choices determine the investigation results, feedback and outcome.</p></header><button className="atrium-case-card" onClick={()=>setCaseOpened(true)}><span>HAEMATOLOGY · INTERMEDIATE</span><h2>Fever and persistent lymphadenopathy</h2><p>A 24-year-old adult presents with intermittent fever, fatigue, weight loss and a painless cervical swelling.</p><footer><span>18 stages</span><span>25–35 min</span><b>Start case →</b></footer></button><p className="atrium-disclaimer">Synthetic educational scenario. Not a real patient record or a validated clinical decision-support tool.</p></section>;
+  if(!caseOpened)return <section className="atrium-shell">
+    <header className="atrium-library-hero"><span>CLINICALS / CASE LIBRARY</span><h1>Choose a clinical challenge</h1><p>Explore cases by specialty. Select a case to enter the clinical environment.</p></header>
+    <div className="atrium-specialty-library" aria-label="Clinical specialties">
+      {[["All cases","✚"],["Medicine","⚕"],["Surgery","⚒"],["Obstetrics","♧"],["Paediatrics","♧"],["Emergency","✚"],["Cardiology","♡"],["Neurology","◉"],["Orthopaedics","⌁"]].map(([name,icon])=><button key={name} className={selectedSpecialty===name?"active":""} onClick={()=>setSelectedSpecialty(name)}><span aria-hidden="true">{icon}</span><small>{name}</small></button>)}
+    </div>
+    <div className="atrium-library-heading"><div><span>AVAILABLE SIMULATIONS</span><h2>{selectedSpecialty==="All cases"?"Featured case":selectedSpecialty+" cases"}</h2></div><small>1 CASE AVAILABLE</small></div>
+    {(selectedSpecialty==="All cases"||selectedSpecialty==="Medicine")?<button className="atrium-case-card" onClick={()=>setCaseOpened(true)}>
+      <div className="atrium-case-art" aria-hidden="true"><span>⚕</span><i>✚</i></div>
+      <div className="atrium-case-copy"><span>MEDICINE · HAEMATOLOGY · INTERMEDIATE</span><h2>Persistent fever and neck swelling</h2><p>Assess a young adult with a persistent cervical lump, fatigue and intermittent fever. Gather evidence, choose investigations and build a safe management plan.</p><footer><span>Clinical reasoning</span><span>25–35 min</span><b>Enter case →</b></footer></div>
+    </button>:<div className="atrium-library-empty"><span>✧</span><h3>{selectedSpecialty} cases are being prepared</h3><p>This specialty will appear here when its first reviewed teaching case is available.</p><button onClick={()=>setSelectedSpecialty("All cases")}>Browse available cases</button></div>}
+    <p className="atrium-disclaimer">Synthetic educational scenarios · Not real patient records · Not validated clinical decision support.</p>
+  </section>;
   return <section className="atrium-shell">
     <header className="atrium-top"><button onClick={onBack} aria-label="Exit case">×</button><div><small>SURGECTOMY / CLINICALS</small><strong>Fever and persistent lymphadenopathy</strong></div><button onClick={()=>setMentor(x=>!x)}>{mentor?"Mentor on":"Mentor"}</button></header>
-    <div className="atrium-progress"><span>CASE {String(stage+1).padStart(2,"0")} / 18</span><div><i style={{width:`${((stage+1)/18)*100}%`}}/></div><span>{Math.round(((stage+1)/18)*100)}%</span></div>
-    <nav className="atrium-step-nav">{steps.map((s,i)=><button key={s} className={i===stage?"active":i<stage?"done":""} onClick={()=>goTo(i)} aria-current={i===stage?"step":undefined}>{i+1}</button>)}</nav>
+    
     {mentor&&<aside className="atrium-mentor"><strong>MENTOR MODE</strong><p>{stage<7?"Start broad. Separate the patient's symptoms, time course and red flags before ordering tests.":stage<11?"A tissue diagnosis is required. ESR, CRP and ferritin cannot confirm lymphoma.": "Confirm histology and stage before selecting specialist-directed treatment."}</p></aside>}
     {notice&&<p className="atrium-notice" role="alert">{notice}</p>}
     <main className="atrium-stage">
-      <p className="atrium-kicker">STAGE {String(stage+1).padStart(2,"0")} · {steps[stage].toUpperCase()}</p>
+      <p className="atrium-kicker">{steps[stage].toUpperCase()}</p>
       {stage===0&&<><h1>Welcome to the case</h1><p className="atrium-lead">A clinical reasoning challenge. You are the clinician. Your decisions determine what information becomes available and how the case is assessed.</p><div className="atrium-illustration">✚</div><h2>Your objectives</h2><ul><li>Interpret a structured history and examination.</li><li>Select investigations within a limited credit budget.</li><li>Establish a diagnosis from the available evidence.</li><li>Build a safe, sequenced management plan.</li></ul></>}
       {stage===1&&<><h1>Meet the patient</h1><div className="atrium-patient"><span>24</span><div><h2>Alex Morgan</h2><p>24 years · Adult · They/them</p><small>Fictional patient · Haematology</small></div></div><p className="atrium-lead">A previously well young adult attends the outpatient clinic with a persistent neck swelling.</p><dl><dt>Occupation</dt><dd>Graduate student</dd><dt>Referral</dt><dd>Primary care assessment</dd><dt>Source</dt><dd>Patient history</dd></dl></>}
       {stage===2&&<><h1>Presenting complaint</h1><blockquote>“I've had a lump in my neck for several weeks. I've also been feeling unusually tired and feverish.”</blockquote><h2>What matters first?</h2><p>Progressive, painless lymph-node enlargement with constitutional symptoms needs structured assessment. Ask about duration, distribution, infection exposure, medication, immune status and systemic symptoms.</p><div className="atrium-callout"><b>Clinical prompt</b><p>Do not anchor on infection or malignancy before examining the whole patient.</p></div></>}
@@ -104,7 +114,7 @@ export default function ClinicalExperience({onBack}:{onBack:()=>void}) {
       {stage===16&&<><h1>Clinical reasoning review</h1><div className="atrium-accordions">{review.map(([title,body],i)=><article key={title}><button onClick={()=>setExpanded(v=>v.includes(i)?v.filter(x=>x!==i):[...v,i])}><span>{title}</span><b>{expanded.includes(i)?"−":"+"}</b></button>{expanded.includes(i)&&<p>{body}</p>}</article>)}</div></>}
       {stage===17&&<><h1>Learning check</h1><p>Answer all three questions to complete the review. Your score and explanations will reflect your responses.</p>{questions.map((q,i)=><fieldset className="atrium-mcq" key={q.q}><legend>{i+1}. {q.q}</legend>{q.o.map((option,j)=><label key={option}><input type="radio" name={`mcq-${i}`} checked={mcq[i]===j} onChange={()=>{setMcq(v=>({...v,[i]:j}));setMcqSubmitted(false);}}/>{option}</label>)}{mcqSubmitted&&<div className={mcq[i]===q.a?"good":"caution"}><b>{mcq[i]===q.a?"Correct":"Review this answer"}</b><p>{q.e}</p></div>}</fieldset>)}<button className="atrium-secondary" onClick={()=>setMcqSubmitted(true)} disabled={Object.keys(mcq).length!==questions.length}>Submit answers</button>{mcqSubmitted&&<div className="atrium-feedback">Score: {questions.filter((q,i)=>mcq[i]===q.a).length} / {questions.length}</div>}</>}
     </main>
-    <footer className="atrium-footer"><button className="atrium-secondary" onClick={back} disabled={stage===0}>← Back</button><span>{stage+1} of 18</span>{stage===13?<button className="atrium-primary" onClick={finish}>Submit plan →</button>:stage===14?<button className="atrium-primary" onClick={next}>Continue to review →</button>:stage===17?<button className="atrium-primary" onClick={onBack} disabled={!mcqSubmitted}>Finish case →</button>:<button className="atrium-primary" onClick={()=>{if(canContinue())next();}}>Continue →</button>}</footer>
+    <footer className="atrium-footer"><button className="atrium-secondary" onClick={back} disabled={stage===0}>← Back</button><span>{stage===14?"CASE OUTCOME":stage===17?"FINAL REVIEW":"CLINICAL SESSION"}</span>{stage===13?<button className="atrium-primary" onClick={finish}>Review plan →</button>:stage===14?<button className="atrium-primary" onClick={next}>Continue to case review →</button>:stage===17?<button className="atrium-primary" onClick={onBack} disabled={!mcqSubmitted}>Finish case →</button>:<button className="atrium-primary" onClick={()=>{if(canContinue())next();}}>Continue →</button>}</footer>
     <p className="atrium-disclaimer">Synthetic educational case · Not a real patient record · Not validated for clinical decision support. Treatment decisions require current local guidance, patient-specific assessment and specialist oversight.</p>
   </section>;
 }
